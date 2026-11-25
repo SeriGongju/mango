@@ -1,0 +1,94 @@
+.buyer-service {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    padding: clamp(56px, 9vw, 120px) 24px;
+    color: #2c323a;
+    font-family: Pretendard, system-ui, sans-serif;
+}
+
+.buyer-service__inner {
+    width: min(100%, 720px);
+}
+
+.buyer-service__header {
+    text-align: center;
+}
+
+.buyer-service__label {
+    margin: 0 0 18px;
+    color: #9a4900;
+    font-weight: 700;
+}
+
+.buyer-service__header h2 {
+    margin: 0;
+    font-size: clamp(28px, 4.5vw, 60px);
+    line-height: 1.15;
+    letter-spacing: -0.05em;
+    word-break: keep-all;
+}
+
+.buyer-service__header em {
+    color: #ff9400;
+    font-style: normal;
+}
+
+.buyer-service__description {
+    max-width: 48ch;
+    margin: 20px auto 0;
+    color: #59616c;
+    line-height: 1.65;
+    word-break: keep-all;
+}
+
+.buyer-service__steps {
+    margin: clamp(28px, 5svh, 52px) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.buyer-service__step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 56px;
+    font-size: clamp(17px, 2vw, 28px);
+    font-weight: 700;
+    text-align: center;
+    word-break: keep-all;
+}
+
+.buyer-service__number {
+    color: #9a4900;
+    font-size: 0.55em;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+    .buyer-service {
+        min-height: 100svh;
+        padding-block: 48px;
+    }
+
+    .buyer-service__steps {
+        --step-height: 64px;
+        position: relative;
+        height: calc(var(--step-height) * 2);
+        overflow: hidden;
+        mask-image: linear-gradient(#000 55%, transparent);
+    }
+
+    .buyer-service__step {
+        position: absolute;
+        inset: 0 0 auto;
+        height: var(--step-height);
+        opacity: var(--step-opacity, 0);
+        transform: translateY(var(--step-offset, 0%));
+    }
+
+    .buyer-service__number {
+        opacity: var(--step-emphasis, 1);
+    }
+}

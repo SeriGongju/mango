@@ -1,20 +1,12 @@
-import StorySection from "./components/StorySection.jsx";
+import useSmoothScroll from "./hooks/useSmoothScroll";
+import StorySection from "./components/StorySection";
 import VideoSection from "./components/VideoSection.jsx";
 import SellerServiceSection from "./components/SellerServiceSection.jsx";
 import BuyerServiceSection from "./components/BuyerServiceSection.jsx";
 import TotalCareSection from "./components/TotalCareSection.jsx";
 
-const previewStyle = {
-  minHeight: "70svh",
-  display: "grid",
-  placeItems: "center",
-  margin: 0,
-  background: "#fff",
-  color: "#2c323a",
-  fontFamily: "system-ui, sans-serif",
-};
-
 export default function App() {
+  useSmoothScroll();
   return (
     <main style={{ margin: "-8px" }}>
       <VideoSection

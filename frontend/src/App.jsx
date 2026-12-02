@@ -1,24 +1,44 @@
 import useSmoothScroll from "./hooks/useSmoothScroll";
-import StorySection from "./components/StorySection";
+import StorySection from "./components/StorySection.jsx";
 import VideoSection from "./components/VideoSection.jsx";
 import SellerServiceSection from "./components/SellerServiceSection.jsx";
 import BuyerServiceSection from "./components/BuyerServiceSection.jsx";
 import TotalCareSection from "./components/TotalCareSection.jsx";
+import Header from "./components/Header.jsx";
+import HeroSection from "./components/HeroSection.jsx";
+import GlobalNetworkSection from "./components/GlobalNetworkSection.jsx";
+import PartnersSection from "./components/PartnersSection.jsx";
+import ClosingSection from "./components/ClosingSection";
 
 export default function App() {
   useSmoothScroll();
+
   return (
-    <main style={{ margin: "-8px" }}>
-      <VideoSection
-        src="/section-03.mp4"
-        leftText="차량을 고르는 순간부터"
-        rightText="세계로 향하는"
-        endText="선적까지"
-      />
-      <StorySection />
-      <SellerServiceSection />
-      <BuyerServiceSection />
-      <TotalCareSection />
-    </main>
+    <>
+      <Header />
+
+      <main>
+         <HeroSection />
+        <SellerServiceSection />
+       
+         <StorySection />
+       
+        {/* <BuyerServiceSection /> */}
+        <TotalCareSection />
+         <GlobalNetworkSection />
+         <PartnersSection />
+           {/* <VideoSection
+          src="/videos/hero.mp4"
+          leftText="한국 중고차 수출의"
+          rightText="새로운 기준,"
+          endText="망고카"
+        />  */}
+        <ClosingSection
+  videoSrc={`${import.meta.env.BASE_URL}closing/mangocar-intro.mp4`}
+  posterSrc={`${import.meta.env.BASE_URL}closing/mangocar-poster.webp`}
+  vehiclesHref="/vehicles"
+/>
+      </main>
+    </>
   );
 }

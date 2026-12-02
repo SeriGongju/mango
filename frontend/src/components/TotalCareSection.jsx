@@ -7,23 +7,31 @@ gsap.registerPlugin(ScrollTrigger);
 
 const services = [
   {
-    title: "차량 진단",
+    title: "풍부한 차량 매물, 원하는 차량을 한곳에서",
     description:
-      "진단 전문가가 35가지 주요 항목을 검사하고 진단 리포트를 제공합니다.",
-    note: "승용차, 승합차, SUV 차종 진단 가능",
+      "망고카 자체 보유 재고와 국내 셀러 및 주요 경매장 네트워크를 기반으로 다양한 차종, 연식, 가격대의 차량을 제공합니다.",
+    // note: "승용차, 승합차, SUV 차종 진단 가능",
     image: "inspection.jpg",
   },
   {
-    title: "스튜디오 촬영",
+    title: "자체 진단 시스템 MIT, 투명앟 차량 정보",
     description:
-      "외부 세차 등 상품화와 사진 촬영으로 차량 상태를 정확하게 전달합니다.",
-    note: "상품화는 별도 요청 시 진행하며 비용이 발생합니다.",
+      "전문 인력과 자체 진단 기술을 통해 차량의 현재 상태를 확인할 수 있습니다.",
+    detailsLabel: "자세히 보기 →",
     image: "studio.jpg",
   },
   {
-    title: "야드 보관",
-    description: "인천항 내 실내 야드에 차량을 보관해 손상을 최소화합니다.",
-    note: "별도 보관 비용이 발생합니다.",
+    title: "망고페이, 빠른 정산과 안정적인 자금 회전",
+    description:
+      "망고카가 해외 바이어의 결제 전 차량 대금을 선지급하여 셀러의 자금 부담을 줄이고, 원활한 재고 회전과 안정적인 판매 환경을 제공합니다.",
+    // note: "서비스 이용은 셀러와 바이어의 동의 및 이용 약정에 따라 진행됩니다.",
+    image: "storage.jpg",
+  },
+  {
+    title: "차별화된 해운·물류 인프라, 안정적인 글로벌 운송",
+    description:
+      "Ro-Ro 및 컨테이너 운송과 차량 보관·선적 관리 인프라를 기반으로 전 세계 다양한 국가로 안정적인 차량 운송을 지원합니다.",
+    // note: "RORO 선박 (모회사 보유 6척) / 자체 쇼링장 (전문적인 차량 적입 및 고정) / 컨테이너 운송(다양한 국가로의 운송) / 항만 운영 (차량 입고부터 선적까지 관리)",
     image: "storage.jpg",
   },
 ];
@@ -99,21 +107,21 @@ export default function TotalCareSection() {
 
   return (
     <section ref={sectionRef} className="total-care">
-      <div className="total-care__inner">
+      <div className="total-care__inner layout-inner">
         <header className="total-care__copy">
-          <p className="total-care__label">Mango Total Care Service</p>
-          <h2>차량 진단부터 촬영, 보관까지</h2>
+          <p className="total-care__label">WHY MANGOCAR</p>
+          <h2>왜 망고카인가요?</h2>
           <p className="total-care__description">
-            차량 진단부터 사진 촬영, 야드 보관까지 제공하는 종합 차량 관리
-            서비스입니다.
+            차량 확보부터 진단, 결제, 운송까지 중고차 수출의 모든 과정에
+            망고카가 함께합니다.
           </p>
-          <p className="total-care__note">
+          {/* <p className="total-care__note">
             별도 요청 시 전체 서비스를 진행합니다.
-          </p>
+          </p> */}
         </header>
 
         <div className="total-care__cards">
-          {services.map(({ title, description, note, image }) => (
+          {services.map(({ title, description, note, detailsLabel, image }) => (
             <article className="total-care__card" key={title}>
               <img
                 src={`${import.meta.env.BASE_URL}total-care/${image}`}
@@ -122,7 +130,14 @@ export default function TotalCareSection() {
               <div className="total-care__card-copy">
                 <h3>{title}</h3>
                 <p>{description}</p>
-                <p className="total-care__note">{note}</p>
+                {note && <p className="total-care__note">{note}</p>}
+
+                {detailsLabel && (
+                  <p className="total-care__note total-care__details">
+                    {detailsLabel}
+                  </p>
+                )}
+                {/* <p className="total-care__note">{note}</p> */}
               </div>
             </article>
           ))}

@@ -6,10 +6,26 @@ import "./BuyerServiceSection.css";
 gsap.registerPlugin(ScrollTrigger);
 
 const buyerSteps = [
-  "차량 상태 확인",
-  "인보이스 수령 및 구매 확정",
-  "대금 송금 및 B/L 수령",
-  "차량 수령",
+  {
+    title: "Mangoworldcar",
+    description: "국내 판매자와 해외 구매자 연결",
+  },
+  {
+    title: "Mangocar Prime",
+    description: "국내 자동차 경매 및 구매 대행",
+  },
+  {
+    title: "M.I.T",
+    description: "국내 자동차 경매 및 구매 대행",
+  },
+  {
+    title: "Mango Pay",
+    description: "글로벌 거래 결제 및 대금 관리",
+  },
+  {
+    title: "Shipping",
+    description: "국내 차량 운송 및 해외 선적 지원",
+  },
 ];
 
 export default function BuyerServiceSection() {
@@ -84,18 +100,15 @@ export default function BuyerServiceSection() {
 
   return (
     <section ref={sectionRef} className="buyer-service">
-      <div className="buyer-service__inner">
+      <div className="buyer-service__inner  layout-inner">
         <header className="buyer-service__header">
           <p className="buyer-service__label">For Buyer</p>
           <h2>
-            빠르고 안전한
-            <br />
-            <em>선적 및 운송 서비스 제공</em>
+            망고카의 &nbsp;
+            <em>사업영역</em>
           </h2>
           <p className="buyer-service__description">
-            차량의 현재 상태를 고화질 사진, 영상, 진단 리포트 등을 통해 투명하게
-            공개하고, 국내 해운사와의 업무 협약을 통해 빠르고 안전하게
-            배송합니다.
+            차량 구매부터 진단, 결제, 운송까지 통합 수출 역량을 제공합니다.
           </p>
         </header>
 
@@ -104,12 +117,16 @@ export default function BuyerServiceSection() {
           className="buyer-service__steps"
           aria-label="구매자 거래 및 배송 절차"
         >
-          {buyerSteps.map((step, index) => (
-            <li className="buyer-service__step" key={step}>
+          {buyerSteps.map(({ title, description }, index) => (
+            <li className="buyer-service__step" key={title}>
               <span className="buyer-service__number" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span>{step}</span>
+
+              <div className="buyer-service__step-content">
+                <span className="buyer-service__step-title">{title}</span>
+                <p className="buyer-service__step-description">{description}</p>
+              </div>
             </li>
           ))}
         </ol>

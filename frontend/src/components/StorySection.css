@@ -10,10 +10,10 @@
   --mango-accent: #ff9400;
   --mango-accent-rgb: 255 148 0;
   --mango-background: #fffaf3;
-  --mango-ink: 18171C;
   --mango-font:
     Pretendard, 'Noto Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic',
     NanumGothic, sans-serif;
+  position: relative;
   font-family: var(--mango-font);
   color: var(--text);
   background: var(--mango-background);
@@ -24,10 +24,6 @@
 .mango-cards *::before,
 .mango-cards *::after {
   box-sizing: border-box;
-}
-
-.mango-cards {
-  position: relative;
 }
 
 .mango-cards__stage {
@@ -45,7 +41,6 @@
   justify-content: space-between;
   gap: clamp(48px, 7vw, 100px);
 }
-
 
 .mango-cards__copy {
   position: relative;
@@ -76,7 +71,7 @@
   font-size: 20px;
   line-height: 1.4;
   letter-spacing: -0.025em;
-  color: #666666;
+  color: #666;
   word-break: keep-all;
 }
 
@@ -117,6 +112,9 @@
 }
 
 .mango-cards__slot {
+  --drop-tilt: -12deg;
+  --bounce-tilt: 4deg;
+
   position: relative;
 }
 
@@ -137,7 +135,7 @@
 .mango-cards__card__head {
   position: relative;
   padding: 0 80px 20px 0;
-  border-bottom: 1px solid #EDEDED;
+  border-bottom: 1px solid #ededed;
 }
 
 .mango-cards__card__en {
@@ -162,6 +160,7 @@
   top: -15px;
   width: 67px;
   height: 88px;
+  padding: 3px;
   object-fit: contain;
   pointer-events: none;
 }
@@ -170,14 +169,13 @@
   margin: 16px 0 0;
   font-size: 16px;
   line-height: 22px;
-  color: #666666;
+  color: #666;
   word-break: keep-all;
 }
 
 .mango-cards__card__desc strong {
   font-weight: 700;
 }
-
 
 .mango-cards__web-anchor {
   position: relative;
@@ -200,7 +198,7 @@
   border-radius: 23px;
   overflow: hidden;
   background: var(--mango-accent);
-  color: #FFF;
+  color: #fff;
 }
 
 .mango-cards__web__copy {
@@ -380,7 +378,6 @@
   }
 }
 
-
 @media (prefers-reduced-motion: no-preference) {
   .mango-cards.is-animated {
     height: var(--track-height, 300svh);
@@ -445,7 +442,6 @@
     }
   }
 }
-
 
 @media (max-width: 1100px) {
   .mango-cards__inner {
@@ -588,23 +584,6 @@
   }
 }
 
-
-@media (prefers-reduced-motion: reduce) {
-  .mango-cards__fragments {
-    display: none;
-  }
-
-  .mango-cards__inner {
-    padding-block: 100px 64px;
-  }
-}
-
-
-.mango-cards__card__icon {
-  color: #ffc16b;
-  padding: 3px;
-}
-
 .mango-cards__card__icon-bg {
   fill: #3c454f;
 }
@@ -632,18 +611,6 @@
   border-radius: 1px;
   background: var(--dust-color);
   opacity: 0;
-}
-
-@keyframes mango-whole-fade {
-
-  0%,
-  65% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-  }
 }
 
 @keyframes mango-dissolve {
@@ -685,16 +652,6 @@
   100% {
     opacity: 0;
     transform: translate(var(--dust-x), var(--dust-y)) rotate(var(--dust-rotation)) scale(0.15);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mango-cards__dust {
-    display: none;
-  }
-
-  .mango-cards[data-effect='C'] .mango-cards__flight>.mango-cards__card {
-    mask-image: none;
   }
 }
 
@@ -792,15 +749,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-
-  .mango-cards__contact-edge,
-  .mango-cards__contact-fx {
-    display: none;
-  }
-}
-
-
 .mango-cards__landing {
   position: relative;
   width: 100%;
@@ -841,21 +789,9 @@
   border-radius: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-
-  .mango-cards__landing-ring,
-  .mango-cards__landing-burst {
-    display: none;
-  }
-}
-
 .mango-cards ::selection {
   color: #171b21;
   background: #ffc16b;
-}
-.mango-cards__slot {
-  --drop-tilt: -12deg;
-  --bounce-tilt: 4deg;
 }
 
 .mango-cards__slot:nth-child(even) {
@@ -898,5 +834,33 @@
   100% {
     opacity: 1;
     transform: translateY(0) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mango-cards__fragments {
+    display: none;
+  }
+
+  .mango-cards__inner {
+    padding-block: 100px 64px;
+  }
+
+  .mango-cards__dust {
+    display: none;
+  }
+
+  .mango-cards[data-effect='C'] .mango-cards__flight>.mango-cards__card {
+    mask-image: none;
+  }
+
+  .mango-cards__contact-edge,
+  .mango-cards__contact-fx {
+    display: none;
+  }
+
+  .mango-cards__landing-ring,
+  .mango-cards__landing-burst {
+    display: none;
   }
 }

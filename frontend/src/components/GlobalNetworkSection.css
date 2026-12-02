@@ -1,4 +1,6 @@
 .global-network {
+  --network-accent: #2e597a;
+
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -7,29 +9,30 @@
   color: #18171c;
 }
 
-.global-network__inner {
+.global-network__inner.layout-inner {
   position: relative;
+  box-sizing: border-box;
+  width: min(1440px, calc(100% - 48px));
+  margin-inline: auto;
+  padding-inline: 0;
 }
 
 .global-network__title {
   margin: 0 0 32px;
-  color: #2E597A;
-  font-size: clamp(22px, 2.4vw, 3px);
+  color: var(--network-accent);
+  font-size: 22px;
   letter-spacing: -0.045em;
 }
 
-.global-network__scenes,
-.global-network__scene {
-  display: grid;
-  gap: 20px;
-}
-
 .global-network__scenes {
+  display: grid;
   gap: 44px;
 }
 
 .global-network__scene {
+  display: grid;
   min-width: 0;
+  gap: 20px;
 }
 
 .global-network__scene h3 {
@@ -63,7 +66,7 @@
 
 .global-network__details .global-network__label {
   margin-bottom: 8px;
-  color: #2E597A;
+  color: var(--network-accent);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.07em;
@@ -80,13 +83,19 @@
   display: none;
 }
 
+@media (max-width: 767px) {
+  .global-network__inner.layout-inner {
+    width: calc(100% - 32px);
+  }
+}
+
 @media (min-width: 900px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
   .global-network {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
     min-height: 100svh;
-    padding: 0;
+    padding-block: 0;
   }
 
   .global-network__inner {
@@ -99,7 +108,6 @@
     position: absolute;
     z-index: 2;
     inset-inline-start: 0;
-    inset-block-start: auto;
     inset-block-end: calc(50% + clamp(16px, 1.87vw, 29.4px) + 12px);
     margin: 0;
     font-size: clamp(18px, 1.65vw, 26px);
@@ -119,8 +127,8 @@
   }
 
   .global-network__photo {
-    aspect-ratio: auto;
     height: clamp(340px, 58svh, 650px);
+    aspect-ratio: auto;
   }
 
   .global-network__number {
@@ -128,23 +136,10 @@
     inset-block-end: clamp(24px, 5svh, 56px);
     inset-inline-start: 0;
     display: block;
-    color: #2E597A;
+    color: var(--network-accent);
     font-size: clamp(52px, 6.5vw, 72px);
     font-weight: 700;
     line-height: 1;
     font-variant-numeric: tabular-nums;
-  }
-}
-
-.global-network__inner.layout-inner {
-  box-sizing: border-box;
-  width: min(1440px, calc(100% - 48px));
-  margin-inline: auto;
-  padding-inline: 0;
-}
-
-@media (max-width: 767px) {
-  .global-network__inner.layout-inner {
-    width: calc(100% - 32px);
   }
 }

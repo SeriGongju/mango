@@ -24,14 +24,14 @@ const locations = [
     label: "INCHEON BRANCH",
     description: "자체 차량 보관 시설 운영 및 선적 관리",
     address: "인천광역시 제물포구 항동7가 1-36, 인천항 제3부두",
-    image: "incheon-port-branch.jpg",
+    image: "incheon-port-branch.png",
   },
   {
     name: "송도유원지 야드",
     label: "SONGDO YARD",
     description: "전용 포토존 운영 및 송도유원지 중고차 수출업체 촬영 지원",
     address: "인천광역시 연수구 능허대로 192",
-    image: "incheon-port-branch.jpg",
+    image: "songdo-yard.jpg",
   },
   {
     name: "독일 지사",
@@ -39,7 +39,7 @@ const locations = [
     description: "유럽 시장 영업 및 현지 바이어 지원",
     address:
       "c/o Red Tape Translation UG, Berliner Straße 69, 13189 Berlin, Germany",
-    image: "german-branch.webp",
+    image: "german-branch.png",
   },
 ];
 

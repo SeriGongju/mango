@@ -35,7 +35,7 @@ export default function App() {
         />  */}
         <ClosingSection
   videoSrc={`${import.meta.env.BASE_URL}videos/mangocar-intro.mp4`}
-  posterSrc={`${import.meta.env.BASE_URL}images/mangocar-intro.mp4`}
+  posterSrc={`${import.meta.env.BASE_URL}images/mangocar-intro.png`}
   vehiclesHref="/vehicles"
 />
       </main>

@@ -11,7 +11,7 @@ import PartnersSection from "./components/PartnersSection.jsx";
 import ClosingSection from "./components/ClosingSection";
 
 export default function App() {
-  useSmoothScroll();
+  const scrollControl = useSmoothScroll();
 
   return (
     <>
@@ -19,7 +19,7 @@ export default function App() {
 
       <main>
          <HeroSection />
-        <SellerServiceSection />
+        <SellerServiceSection scrollControl={scrollControl} />
        
          <StorySection />
        

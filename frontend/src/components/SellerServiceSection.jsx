@@ -28,90 +28,216 @@ function StepText({ text }) {
   );
 }
 
-export default function SellerServiceSection() {
+export default function SellerServiceSection({ scrollControl }) {
   const sectionRef = useRef(null);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
+    const control = scrollControl?.current;
     const media = gsap.matchMedia();
 
     media.add(
-      "(min-height: 720px) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 900px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)",
       () => {
+        const inner = section.querySelector(".seller-service__inner");
+        const headerHeight = () =>
+          document.querySelector(".site-header")?.getBoundingClientRect().height ?? 0;
+
+        if (inner.getBoundingClientRect().height + 64 > window.innerHeight - headerHeight()) {
+          return;
+        }
+
+        section.style.setProperty("--seller-header-height", `${headerHeight()}px`);
+        section.classList.add("seller-service--stepped");
+
         const stepElements = gsap.utils.toArray(
           ".seller-service__step",
           section,
         );
         const characters = section.querySelectorAll(".seller-service__char");
         const line = section.querySelector(".seller-service__line-fill");
-        const highlight = section.querySelector(".seller-service__highlight");
+        const stepDistance = () => Math.max(220, Math.round((window.innerHeight - headerHeight()) * 0.5));
+        let activeStep = -1;
+        let moving = false;
+        let lastWheelTime = -Infinity;
+        let gestureHandled = false;
+        let gestureDelta = 0;
 
-        gsap.set(stepElements, { "--step-active": 0 });
-        gsap.set(characters, { opacity: 0 });
+        gsap.set(stepElements, { "--step-active": 0, "--step-focus": 0 });
+        gsap.set(stepElements.slice(1), { y: 14, scale: 0.988, transformOrigin: "left center" });
+        gsap.set(characters, { opacity: 0, y: 8 });
         gsap.set(line, { scaleY: 0 });
-        gsap.set(highlight, { scaleX: 0, scaleY: 1 });
+        gsap.set(stepElements[0], { "--step-active": 1, "--step-focus": 1 });
+        gsap.set(stepElements[0].querySelectorAll(".seller-service__char"), { opacity: 1, y: 0 });
 
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: "+=100%",
-            pin: true,
-            scrub: 0.25,
-          },
-        });
-
-        timeline.to(highlight, {
-          scaleX: 1,
-          duration: 0.24,
-          ease: "power2.out",
-        });
+        const timeline = gsap.timeline({ paused: true });
+        timeline.addLabel("step-0", 0);
 
         stepElements.forEach((step, index) => {
-          const arrival = 0.28 + index * 0.24;
+          if (index === 0) return;
+
+          const arrival = index - 0.98;
           const stepCharacters = step.querySelectorAll(".seller-service__char");
 
-          if (index > 0) {
-            timeline.to(
-              line,
-              {
-                scaleY: index / (stepElements.length - 1),
-                duration: 0.18,
-                ease: "none",
-              },
-              arrival - 0.18,
-            );
-          }
+          timeline.to(line, {
+            scaleY: index / (stepElements.length - 1),
+            duration: 0.98,
+            ease: "none",
+          }, arrival);
+
+          timeline.to(stepElements[index - 1], {
+            "--step-focus": 0, duration: 0.65, ease: "sine.inOut",
+          }, arrival);
 
           timeline.to(
             step,
             {
               "--step-active": 1,
-              duration: 0.16,
-              ease: "power2.out",
+              "--step-focus": 1,
+              duration: 0.7,
+              ease: "sine.out",
             },
             arrival,
           );
 
-          timeline.set(
+          timeline.to(step, { y: 0, scale: 1, duration: 0.98, ease: "power3.out" }, arrival);
+
+          timeline.to(
             stepCharacters,
             {
               opacity: 1,
-              duration: 0.01,
-              ease: "none",
-              stagger: { amount: 0.18 },
-              immediateRender: false,
+              y: 0,
+              duration: 0.6,
+              ease: "power3.out",
+              stagger: { amount: 0.1 },
             },
-            arrival,
+            arrival + 0.1,
           );
+          timeline.addLabel(`step-${index}`, index);
+        });
+        // Reserve the last segment for reading the final card before unpinning.
+        timeline.to({}, { duration: 1 }, stepElements.length - 1);
+
+        function showStep(index) {
+          if (index === activeStep) return;
+
+          activeStep = index;
+          stepElements.forEach((step, stepIndex) => {
+            if (stepIndex === index) step.setAttribute("aria-current", "step");
+            else step.removeAttribute("aria-current");
+          });
+
+        }
+
+        const trigger = ScrollTrigger.create({
+          trigger: section,
+          start: () => `top ${headerHeight()}px`,
+          end: () => `+=${stepDistance() * stepElements.length}`,
+          pin: true,
+          animation: timeline,
+          scrub: 0.38,
+          onEnter: () => {
+            lastWheelTime = performance.now();
+            gestureHandled = true;
+          },
+          onEnterBack: () => {
+            lastWheelTime = performance.now();
+            gestureHandled = true;
+          },
+          onUpdate: (self) => {
+            if (!moving) {
+              showStep(gsap.utils.clamp(0, stepElements.length - 1,
+                Math.round((self.scroll() - self.start) / stepDistance())));
+            }
+          },
+          onRefresh: () => {
+            section.style.setProperty("--seller-header-height", `${headerHeight()}px`);
+          },
         });
 
-        timeline.to({}, { duration: 0.22 });
+        showStep(gsap.utils.clamp(0, stepElements.length - 1,
+          Math.round((trigger.scroll() - trigger.start) / stepDistance())));
+
+        function isInside() {
+          return window.scrollY >= trigger.start - 2 && window.scrollY <= trigger.end + 2;
+        }
+
+        function goToStep(direction) {
+          const scroll = control?.instance;
+          if (!scroll || moving) return;
+
+          const next = activeStep + direction;
+          const target = next < 0 ? trigger.start - 96
+            : next >= stepElements.length ? trigger.end + 96
+              : trigger.start + next * stepDistance() + 1;
+
+          moving = true;
+          if (next >= 0 && next < stepElements.length) showStep(next);
+          scroll.scrollTo(target, {
+            duration: 0.95,
+            easing: (t) => 1 - (1 - t) ** 3,
+            lock: true,
+            onComplete: () => { moving = false; },
+          });
+        }
+
+        function handlesInput(event) {
+          return !event.ctrlKey && !event.metaKey && !event.altKey &&
+            !(event.target instanceof Element && event.target.closest(
+              'input, textarea, select, button, a, [contenteditable="true"], [data-lenis-prevent]',
+            ));
+        }
+
+        function onWheel({ deltaX, deltaY, event }) {
+          if (!isInside() || !handlesInput(event) || event.shiftKey || Math.abs(deltaX) > Math.abs(deltaY)) return;
+
+          event.preventDefault();
+          const now = performance.now();
+          if (now - lastWheelTime > 180) {
+            gestureHandled = false;
+            gestureDelta = 0;
+          }
+          lastWheelTime = now;
+
+          if (!moving && !gestureHandled) {
+            gestureDelta += deltaY;
+            if (Math.abs(gestureDelta) >= 18) {
+              gestureHandled = true;
+              goToStep(Math.sign(gestureDelta));
+            }
+          }
+          return false;
+        }
+
+        function onKeyDown(event) {
+          if (!isInside() || !handlesInput(event) || event.defaultPrevented) return;
+          const direction = ["ArrowDown", "PageDown", " "].includes(event.key)
+            ? (event.shiftKey ? -1 : 1)
+            : ["ArrowUp", "PageUp"].includes(event.key) ? -1 : 0;
+          if (!direction) return;
+          event.preventDefault();
+          goToStep(direction);
+        }
+
+        if (control) control.onWheel = onWheel;
+        window.addEventListener("keydown", onKeyDown);
+
+        return () => {
+          window.removeEventListener("keydown", onKeyDown);
+          if (control?.onWheel === onWheel) control.onWheel = null;
+          if (moving) {
+            control?.instance?.stop();
+            control?.instance?.start();
+          }
+          stepElements.forEach((step) => step.removeAttribute("aria-current"));
+          section.classList.remove("seller-service--stepped");
+          section.style.removeProperty("--seller-header-height");
+        };
       },
     );
 
     return () => media.revert();
-  }, []);
+  }, [scrollControl]);
 
   return (
     <section ref={sectionRef} className="seller-service">
@@ -145,7 +271,7 @@ export default function SellerServiceSection() {
             </p>
           </div>
 
-          <ol className="seller-service__steps" aria-label="판매자 거래 절차">
+          <ol className="seller-service__steps" aria-label="망고카 주요 실적">
             {steps.map(({ text, subtext }) => (
               <li className="seller-service__step" key={text}>
                 <span className="seller-service__step-label">

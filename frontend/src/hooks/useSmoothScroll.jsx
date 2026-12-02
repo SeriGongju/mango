@@ -1,21 +1,30 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger.js";
 import "lenis/dist/lenis.css";
 
 export default function useSmoothScroll() {
+  const scrollControl = useRef({ instance: null, onWheel: null });
+
   useEffect(() => {
+    const control = scrollControl.current;
     const scroll = new Lenis({
       autoRaf: true,
-      duration: 1.35,
-      easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
+      duration: 1.05,
+      easing: (t) => 1 - (1 - t) ** 3,
       smoothWheel: true,
-      wheelMultiplier: 0.82,
+      wheelMultiplier: 0.9,
       syncTouch: false,
       anchors: { duration: 0.9 },
       stopInertiaOnNavigate: true,
       respectReducedMotion: true,
+      virtualScroll: (data) => {
+        if (data.event.type === "wheel") {
+          return control.onWheel?.(data);
+        }
+      },
     });
+    control.instance = scroll;
 
     const update = () => ScrollTrigger.update();
     const resize = () => scroll.resize();
@@ -25,6 +34,7 @@ export default function useSmoothScroll() {
 
     const onNavigationKey = (event) => {
       if (
+        event.defaultPrevented ||
         scroll.isScrolling !== "smooth" ||
         event.ctrlKey ||
         event.metaKey ||
@@ -58,6 +68,9 @@ export default function useSmoothScroll() {
       ScrollTrigger.removeEventListener("refresh", resize);
       scroll.off("scroll", update);
       scroll.destroy();
+      control.instance = null;
     };
   }, []);
+
+  return scrollControl;
 }

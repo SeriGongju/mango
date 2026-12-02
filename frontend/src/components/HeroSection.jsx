@@ -59,33 +59,54 @@ export default function HeroSection() {
       const car = carRef.current;
       const intro = introRef.current;
       const words = wordsRef.current;
+      const body = car.querySelector(".mango-hero__car-body");
+      const shadow = car.querySelector(".mango-hero__car-shadow");
+      const trail = car.querySelector(".mango-hero__car-trail");
+      const introLines = intro.querySelectorAll("h1, p");
+      const guide = stage.querySelector(".mango-hero__guide");
 
-      const motion = { pass: 0, return: 0 };
+      const motion = { pullback: 0, pass: 0, return: 0 };
+      let geometry;
 
       gsap.set(car, { x: 0 });
       gsap.set(words, { clipPath: "inset(0 0 0 0)" });
       gsap.set(intro, { clipPath: "inset(0 0 0 100%)" });
+      gsap.set(body, { transformOrigin: "65% 50%" });
+      gsap.set(shadow, { x: 12, y: 16, opacity: 0.16 });
+      gsap.set(trail, { opacity: 0, scaleX: 0.25, transformOrigin: "left center" });
+      gsap.set(introLines, { y: 14, opacity: 0 });
 
       const setCarX = gsap.quickSetter(car, "x", "px");
       const setWordsClip = gsap.quickSetter(words, "clipPath");
       const setIntroClip = gsap.quickSetter(intro, "clipPath");
 
+      function measureScene() {
+        geometry = {
+          stageWidth: stage.clientWidth,
+          carLeft: car.offsetLeft,
+          carWidth: car.offsetWidth,
+          wordsWidth: words.offsetWidth,
+          wordsRight: words.offsetLeft + words.offsetWidth,
+          introWidth: intro.offsetWidth,
+          introLeft: intro.offsetLeft,
+        };
+      }
+
       function renderScene() {
-        const stageWidth = stage.clientWidth;
-        const carLeft = car.offsetLeft;
-        const carWidth = car.offsetWidth;
+        const {
+          stageWidth, carLeft, carWidth,
+          wordsWidth, wordsRight, introWidth, introLeft,
+        } = geometry;
 
         if (motion.pass < 1) {
           const peekWidth = gsap.utils.clamp(120, 250, carWidth * 0.36);
           const startFront = stageWidth - peekWidth;
           const travel = startFront + carWidth;
-          const carFront = startFront - travel * motion.pass;
+          const carFront = startFront + motion.pullback - travel * motion.pass;
 
           const eraseEdge = carFront + carWidth * 0.22;
           const revealEdge = carFront + carWidth * 0.92;
 
-          const wordsWidth = words.offsetWidth;
-          const wordsRight = words.offsetLeft + wordsWidth;
           const erasedWidth = gsap.utils.clamp(
             0,
             wordsWidth,
@@ -94,8 +115,8 @@ export default function HeroSection() {
 
           const hiddenIntroWidth = gsap.utils.clamp(
             0,
-            intro.offsetWidth,
-            revealEdge - intro.offsetLeft,
+            introWidth,
+            revealEdge - introLeft,
           );
 
           setCarX(carFront - carLeft);
@@ -116,6 +137,7 @@ export default function HeroSection() {
         setCarX(rightEntrance * (1 - motion.return));
       }
 
+      measureScene();
       renderScene();
 
       const timeline = gsap.timeline({
@@ -123,21 +145,84 @@ export default function HeroSection() {
         onUpdate: renderScene,
         scrollTrigger: {
           trigger: hero,
-          start: () => `top ${getComputedStyle(stage).top}`,
-          end: () => `+=${hero.clientHeight - stage.clientHeight}`,
-          scrub: true,
-          onRefresh: renderScene,
+          start: () => {
+            const stageTop = parseFloat(getComputedStyle(stage).top);
+            const heroTop = hero.getBoundingClientRect().top + window.scrollY;
+            return Math.max(0, heroTop - stageTop) + 32;
+          },
+          end: () => `+=${Math.max(1, hero.clientHeight - stage.clientHeight - 32)}`,
+          // Scrolling starts the drive; further wheel input cannot speed it up.
+          toggleActions: "play none none reverse",
+          onRefresh: () => {
+            measureScene();
+            renderScene();
+          },
         },
       });
 
       timeline
-        .to(motion, { pass: 1, duration: 0.58 }, 0)
+        .to(motion, { pullback: 32, duration: 0.28, ease: "sine.out" })
+        .to(motion, { pullback: 0, duration: 0.4, ease: "sine.in" })
+        .to(motion, { pass: 1, duration: 1.6, ease: "sine.inOut" }, 0.28)
         .to(
           motion,
-          { return: 1, duration: 0.24, ease: "power3.out" },
-          0.66,
-        )
-        .to({}, { duration: 0.1 }, 0.9);
+          { return: 1, duration: 0.95, ease: "power2.out" },
+          1.98,
+        );
+
+      // Load the suspension, release into the drive, then settle under braking.
+      timeline
+        .to(body, {
+          scaleX: 0.985, scaleY: 1.012, rotation: 0.5, y: 3,
+          duration: 0.28, ease: "sine.out",
+        }, 0)
+        .to(shadow, {
+          x: 8, y: 11, scale: 0.985, opacity: 0.23,
+          duration: 0.28, ease: "sine.out",
+        }, 0)
+        .to(body, {
+          scaleX: 1.018, scaleY: 0.988, rotation: -1.1, y: -6,
+          duration: 0.42, ease: "power2.out",
+        }, 0.28)
+        .to(shadow, {
+          x: 18, y: 24, scale: 1.025, opacity: 0.12,
+          duration: 0.42, ease: "power2.out",
+        }, 0.28)
+        .to(trail, { opacity: 0.65, scaleX: 1, duration: 0.5, ease: "power2.out" }, 0.36)
+        .to(body, {
+          scaleX: 1, scaleY: 1, rotation: 0, y: 0,
+          duration: 0.7, ease: "sine.inOut",
+        }, 0.95)
+        .to(shadow, {
+          x: 12, y: 16, scale: 1, opacity: 0.16,
+          duration: 0.7, ease: "sine.inOut",
+        }, 0.95)
+        .to(trail, { opacity: 0, scaleX: 1.35, duration: 0.4, ease: "sine.in" }, 1.48)
+        .to(introLines, {
+          y: 0, opacity: 1, duration: 0.65, stagger: 0.16, ease: "power2.out",
+        }, 1.3)
+        .to(body, { rotation: -0.6, y: -3, duration: 0.36, ease: "sine.out" }, 1.98)
+        .to(trail, { opacity: 0.35, scaleX: 0.75, duration: 0.2 }, 2.04)
+        .to(trail, { opacity: 0, scaleX: 0.15, duration: 0.55, ease: "power2.out" }, 2.28)
+        .to(body, {
+          x: -10, y: 2, rotation: 0.35, scaleX: 0.992, scaleY: 1.006,
+          duration: 0.2, ease: "sine.out",
+        }, 2.72)
+        .to(body, {
+          x: 3, y: -1, rotation: -0.15, scaleX: 1.003, scaleY: 0.998,
+          duration: 0.16, ease: "sine.inOut",
+        }, 2.92)
+        .to(body, {
+          x: 0, y: 0, rotation: 0, scaleX: 1, scaleY: 1,
+          duration: 0.24, ease: "sine.out",
+        }, 3.08)
+        .to(guide, { opacity: 0, duration: 0.2 }, 0.04);
+
+      return () => {
+        car.style.removeProperty("transform");
+        words.style.removeProperty("clip-path");
+        intro.style.removeProperty("clip-path");
+      };
     });
 
     return () => media.revert();
@@ -168,13 +253,26 @@ export default function HeroSection() {
         </div>
 
         <div ref={carRef} className="mango-hero__car">
-          <img
-            className="mango-hero__car-image"
-            src={`${import.meta.env.BASE_URL}images/santa-fe-top.png`}
-            alt=""
-            fetchPriority="high"
-            draggable={false}
-          />
+          <div className="mango-hero__car-trail" aria-hidden="true">
+            <span /><span /><span />
+          </div>
+          <div className="mango-hero__car-shadow" aria-hidden="true">
+            <img
+              className="mango-hero__car-image"
+              src={`${import.meta.env.BASE_URL}images/santa-fe-top.png`}
+              alt=""
+              draggable={false}
+            />
+          </div>
+          <div className="mango-hero__car-body">
+            <img
+              className="mango-hero__car-image"
+              src={`${import.meta.env.BASE_URL}images/santa-fe-top.png`}
+              alt=""
+              fetchPriority="high"
+              draggable={false}
+            />
+          </div>
         </div>
 
         <div className="mango-hero__guide" aria-hidden="true">

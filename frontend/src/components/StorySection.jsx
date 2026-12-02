@@ -176,7 +176,7 @@ function bakeCardCollisions(g) {
 }
 
 function collisionKeyframes(bake, prefix) {
-  const percent = (n) => `${(n * 100).toFixed(5)}%`;
+  const percent = (n) => `${(stretchEntrance(n) * 100).toFixed(5)}%`;
   const round = (n) => n.toFixed(4);
 
   return bake.frames
@@ -356,6 +356,20 @@ function createLandingFeedback(section) {
 
 const RISE_START = 0.16;
 const RISE_END = 0.78;
+const ENTRY_SCROLL_MULTIPLIER = 4;
+const STORY_SCROLL_SCALE = 1 + RISE_START * (ENTRY_SCROLL_MULTIPLIER - 1);
+
+// Give the falling cards more scroll distance while preserving collision speed.
+function stretchEntrance(progress) {
+  return (progress + Math.min(progress, RISE_START) * (ENTRY_SCROLL_MULTIPLIER - 1)) / STORY_SCROLL_SCALE;
+}
+
+function restoreProgress(progress) {
+  const stretched = progress * STORY_SCROLL_SCALE;
+  return progress <= stretchEntrance(RISE_START)
+    ? stretched / ENTRY_SCROLL_MULTIPLIER
+    : stretched - RISE_START * (ENTRY_SCROLL_MULTIPLIER - 1);
+}
 
 function useCardAnimation(sectionRef, effect, sources) {
   useEffect(() => {
@@ -394,8 +408,8 @@ function useCardAnimation(sectionRef, effect, sources) {
     const bind = (element, name, start, end, ease = "linear") => {
       element.classList.add("mango-cards__motion");
       element.style.setProperty("--motion-name", name);
-      element.style.setProperty("--motion-start", String(start));
-      element.style.setProperty("--motion-end", String(end));
+      element.style.setProperty("--motion-start", String(stretchEntrance(start)));
+      element.style.setProperty("--motion-end", String(stretchEntrance(end)));
       element.style.setProperty("--motion-ease", ease);
     };
 
@@ -410,7 +424,7 @@ function useCardAnimation(sectionRef, effect, sources) {
             clamp((progress - start) / (end - start)) * 1000;
         }
       }
-      landingFeedback.update(progress, rawProgress);
+      landingFeedback.update(restoreProgress(progress), restoreProgress(rawProgress));
     };
     const requestScene = () => {
       if (!frame) frame = requestAnimationFrame(renderScene);
@@ -457,7 +471,7 @@ function useCardAnimation(sectionRef, effect, sources) {
         "--sticky-top",
         `${Math.min(0, innerHeight - stageHeight)}px`,
       );
-      const trackHeight = `${stageHeight + innerHeight * (effect === "A" ? 1.2 : 2.25)}px`;
+      const trackHeight = `${stageHeight + innerHeight * (effect === "A" ? 1.2 : 2.25) * STORY_SCROLL_SCALE}px`;
       section.style.setProperty("--track-height", trackHeight);
       if (lastTrackHeight !== trackHeight) {
         lastTrackHeight = trackHeight;
@@ -565,8 +579,6 @@ function useCardAnimation(sectionRef, effect, sources) {
         const dropStart = (slots.length - 1 - index) * 0.05;
 
         bind(slot, "mango-card-drop", dropStart, dropStart + 0.045);
-
-        bind(slot, "mango-card-drop", dropStart, dropStart + 0.045);
         bind(
           flight,
           effect === "A" ? `${prefix}-flight-${index}` : "mango-flight",
@@ -624,7 +636,7 @@ function useCardAnimation(sectionRef, effect, sources) {
         top: section.getBoundingClientRect().top + scrollY,
         distance: Math.max(1, section.offsetHeight - innerHeight),
       };
-      landingFeedback.sync(clamp((scrollY - bounds.top) / bounds.distance));
+      landingFeedback.sync(restoreProgress(clamp((scrollY - bounds.top) / bounds.distance)));
       if (!usesNative) {
         const byTarget = new Map();
         for (const animation of section.getAnimations({ subtree: true })) {

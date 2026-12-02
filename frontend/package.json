@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:pages": "vite build --base=/mango/",
     "lint": "oxlint",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit --incremental false"

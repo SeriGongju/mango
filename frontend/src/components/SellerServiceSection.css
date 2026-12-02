@@ -19,6 +19,19 @@
   box-sizing: border-box;
 }
 
+.seller-service--stepped {
+  min-height: calc(100dvh - var(--seller-header-height));
+  padding-block: 32px;
+}
+
+.seller-service--stepped .seller-service__char {
+  display: inline-block;
+}
+
+.seller-service--stepped .seller-service__step {
+  background-color: rgb(255 148 0 / calc(var(--step-active) * 0.07 + var(--step-focus, 0) * 0.08));
+}
+
 .seller-service__inner.layout-inner {
   width: min(1440px, calc(100% - 48px));
   margin-inline: auto;

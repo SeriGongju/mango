@@ -1,7 +1,7 @@
 .mango-hero {
   --hero-header-height: 144px;
   --hero-screen-height: calc(100dvh - var(--hero-header-height));
-  --hero-scroll-distance: 140svh;
+  --hero-scroll-distance: clamp(220px, 28svh, 360px);
   --hero-gutter: max(24px, calc((100% - 1440px) / 2));
   --hero-content-width: min(1440px, calc(100% - 48px));
 
@@ -82,6 +82,17 @@
   transform: translate(-50%, -50%) rotate(-90deg);
 }
 
+.mango-hero__car-body,
+.mango-hero__car-shadow {
+  position: absolute;
+  inset: 0;
+}
+
+.mango-hero__car-shadow,
+.mango-hero__car-trail {
+  display: none;
+}
+
 .mango-hero__words,
 .mango-hero__guide {
   display: none;
@@ -117,6 +128,38 @@
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.065em;
+  }
+
+  .mango-hero__car-shadow {
+    display: block;
+    opacity: 0.16;
+    filter: brightness(0) blur(12px);
+  }
+
+  .mango-hero__car-trail {
+    position: absolute;
+    top: 28%;
+    left: 82%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 62%;
+    height: 44%;
+    opacity: 0;
+  }
+
+  .mango-hero__car-trail span {
+    height: 1px;
+    background: linear-gradient(90deg, rgb(46 89 122 / 36%), rgb(46 89 122 / 0%));
+  }
+
+  .mango-hero__car-trail span:nth-child(2) {
+    width: 66%;
+    margin-inline-start: 8%;
+  }
+
+  .mango-hero__car-trail span:last-child {
+    width: 84%;
   }
 
   .mango-hero__guide {

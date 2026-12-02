@@ -31,7 +31,7 @@ const locations = [
     label: "SONGDO YARD",
     description: "전용 포토존 운영 및 송도유원지 중고차 수출업체 촬영 지원",
     address: "인천광역시 연수구 능허대로 192",
-    image: "songdo-yard.jpg",
+    image: "songdo-yard.png",
   },
   {
     name: "독일 지사",

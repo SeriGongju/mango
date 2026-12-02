@@ -63,7 +63,6 @@ export default function HeroSection() {
       const shadow = car.querySelector(".mango-hero__car-shadow");
       const trail = car.querySelector(".mango-hero__car-trail");
       const introLines = intro.querySelectorAll("h1, p");
-      const guide = stage.querySelector(".mango-hero__guide");
 
       const motion = { pullback: 0, pass: 0, return: 0 };
       let geometry;
@@ -215,8 +214,7 @@ export default function HeroSection() {
         .to(body, {
           x: 0, y: 0, rotation: 0, scaleX: 1, scaleY: 1,
           duration: 0.24, ease: "sine.out",
-        }, 3.08)
-        .to(guide, { opacity: 0, duration: 0.2 }, 0.04);
+        }, 3.08);
 
       return () => {
         car.style.removeProperty("transform");
@@ -276,7 +274,7 @@ export default function HeroSection() {
         </div>
 
         <div className="mango-hero__guide" aria-hidden="true">
-          SCROLL <span />
+          SCROLL DOWN <span />
         </div>
       </div>
     </section>

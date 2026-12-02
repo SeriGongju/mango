@@ -69,7 +69,7 @@
   min-width: 0;
   overflow: hidden;
   border: 1px solid #e4e7eb;
-  border-radius: 18px;
+  border-radius: 8px;
   background: #fff;
   box-shadow: 0 16px 44px rgb(44 50 58 / 10%);
 }
@@ -88,7 +88,6 @@
   flex: 1;
   flex-direction: column;
   padding: clamp(18px, 3vw, 30px);
-  border-top: 2px solid #ff9400;
 }
 
 .total-care__card h3 {

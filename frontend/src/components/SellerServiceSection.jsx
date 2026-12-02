@@ -6,7 +6,7 @@ import "./SellerServiceSection.css";
 gsap.registerPlugin(ScrollTrigger);
 
 const steps = [
-  { text: "50억 원", subtext: "누적 거래액" },
+  { text: "50억 원", subtext: "자본금" },
   { text: "00 +", subtext: "수출 국가" },
   { text: "0,000 +", subtext: "누적 판매 차량" },
   { text: "대금 수령", subtext: "누적 매출" },

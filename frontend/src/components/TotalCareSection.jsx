@@ -18,7 +18,7 @@ const services = [
     description:
       "전문 인력과 자체 진단 기술을 통해 차량의 현재 상태를 확인할 수 있습니다.",
     detailsLabel: "자세히 보기 →",
-    image: "studio.jpg",
+    image: "MIT.jpg",
   },
   {
     title: "망고페이, 빠른 정산과 안정적인 자금 회전",

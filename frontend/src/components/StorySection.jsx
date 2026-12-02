@@ -10,7 +10,7 @@ import "./StorySection.css";
 const MANGO_SOURCES = [
   {
     label: "INFRASTRUCTURE",
-    title: "자체 해운·물류 인프라",
+    title: "해운·물류 인프라 부족",
     icon: infrastructureIcon,
     detail: "외부 선사 의존 및 운임 협상력 제한",
   },
@@ -479,12 +479,12 @@ function useCardAnimation(sectionRef, effect, sources) {
         RISE_START,
         RISE_END,
       );
-      bind(
-        section.querySelector(".mango-cards__scroll-hint"),
-        "mango-hint-out",
-        0.08,
-        0.18,
-      );
+      // bind(
+      //   section.querySelector(".mango-cards__scroll-hint"),
+      //   "mango-hint-out",
+      //   0.08,
+      //   0.18,
+      // );
       if (effect === "A" && slots.length && physicsStyle) {
         const webAnchor = section.querySelector(".mango-cards__web-anchor");
         const geometry = {
@@ -562,16 +562,11 @@ function useCardAnimation(sectionRef, effect, sources) {
         const finish = Math.min(0.97, split + 0.22);
         const flight = slot.querySelector(".mango-cards__flight");
         const card = flight.querySelector(".mango-cards__card");
-      const dropStart = (slots.length - 1 - index) * 0.05;
+        const dropStart = (slots.length - 1 - index) * 0.05;
 
-bind(slot, "mango-card-drop", dropStart, dropStart + 0.045);
+        bind(slot, "mango-card-drop", dropStart, dropStart + 0.045);
 
-bind(
-  slot,
-  "mango-card-drop",
-  dropStart,
-  dropStart + 0.045,
-);
+        bind(slot, "mango-card-drop", dropStart, dropStart + 0.045);
         bind(
           flight,
           effect === "A" ? `${prefix}-flight-${index}` : "mango-flight",
@@ -818,14 +813,14 @@ function MangoCardInteraction({
           <div className="mango-cards__copy">
             <h2 className="mango-cards__title" id={titleId}>
               <span className="mango-cards__title__line">
-                차량 정보부터 선적까지,
+                풍부한 차량 매물, 유연한 결제,
               </span>{" "}
               <span className="mango-cards__title__line mango-cards__title__line--accent">
-                한곳에서 확인하세요.
+                더 경쟁력 있는 해상 운송
               </span>
             </h2>
             <p className="mango-cards__desc">
-              경매 확인, 차량 진단, 수출 진행에 필요한 정보를 모았습니다.
+              차량 탐색부터 구매, 결제, 선적까지 망고카에서 한 번에 해결하세요.
             </p>
           </div>
           <div className="mango-cards__panel">
@@ -901,11 +896,20 @@ function MangoCardInteraction({
                     <div className="mango-cards__web__copy">
                       <h3 className="mango-cards__web__title">망고카에선</h3>
                       <p className="mango-cards__web__desc">
-                        해운·물류 인프라 부족
+                        망고카는 자체 해운·물류 인프라를 통한 경쟁력 있는 운임과
+                        안정적인 선적, 유연한 결제 조건, 풍부한 차량 매물을
+                        바탕으로 더욱 효율적이고 신뢰할 수 있는 차량 구매 환경을
+                        제공합니다.
                       </p>
-                      <p className="mango-cards__web__desc">유연한 결제 조건</p>
-                      <p className="mango-cards__web__desc">풍부한 차량 매물</p>
+                      {/* <p className="mango-cards__web__desc">유연한 결제 조건</p>
+                      <p className="mango-cards__web__desc">풍부한 차량 매물</p> */}
                     </div>
+                    <img
+                      className="mango-cards__web__logo"
+                      src={`${import.meta.env.BASE_URL}story/simbol.svg`}
+                      alt=""
+                      draggable={false}
+                    />
                     {/* <p className="mango-cards__web__mark" aria-hidden="true">
                       MANGO
                     </p> */}
@@ -915,10 +919,10 @@ function MangoCardInteraction({
             </div>
           </div>
         </div>
-        <div className="mango-cards__scroll-hint" aria-hidden="true">
+        {/* <div className="mango-cards__scroll-hint" aria-hidden="true">
           <span className="mango-cards__scroll-line" />
           <span>아래로 스크롤해 보세요</span>
-        </div>
+        </div> */}
       </div>
     </section>
   );

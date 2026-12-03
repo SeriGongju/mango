@@ -59,6 +59,7 @@ export default function SellerServiceSection({ scrollControl }) {
         const stepDistance = () => Math.max(220, Math.round((window.innerHeight - headerHeight()) * 0.5));
         let activeStep = -1;
         let moving = false;
+        let transition;
         let lastWheelTime = -Infinity;
         let gestureHandled = false;
         let gestureDelta = 0;
@@ -117,8 +118,8 @@ export default function SellerServiceSection({ scrollControl }) {
         });
         timeline.to({}, { duration: 1 }, stepElements.length - 1);
 
-        function showStep(index) {
-          if (index === activeStep) return;
+        function showStep(index, immediate = false) {
+          if (index === activeStep && !immediate) return;
 
           activeStep = index;
           stepElements.forEach((step, stepIndex) => {
@@ -126,6 +127,12 @@ export default function SellerServiceSection({ scrollControl }) {
             else step.removeAttribute("aria-current");
           });
 
+          transition?.kill();
+          if (immediate) timeline.seek(`step-${index}`).pause();
+          else transition = timeline.tweenTo(`step-${index}`, {
+            duration: 0.8,
+            ease: "power2.out",
+          });
         }
 
         const trigger = ScrollTrigger.create({
@@ -133,8 +140,6 @@ export default function SellerServiceSection({ scrollControl }) {
           start: () => `top ${headerHeight()}px`,
           end: () => `+=${stepDistance() * stepElements.length}`,
           pin: true,
-          animation: timeline,
-          scrub: 0.38,
           onEnter: () => {
             lastWheelTime = performance.now();
             gestureHandled = true;
@@ -155,7 +160,7 @@ export default function SellerServiceSection({ scrollControl }) {
         });
 
         showStep(gsap.utils.clamp(0, stepElements.length - 1,
-          Math.round((trigger.scroll() - trigger.start) / stepDistance())));
+          Math.round((trigger.scroll() - trigger.start) / stepDistance())), true);
 
         function isInside() {
           return window.scrollY >= trigger.start - 2 && window.scrollY <= trigger.end + 2;
@@ -176,19 +181,23 @@ export default function SellerServiceSection({ scrollControl }) {
             duration: 0.95,
             easing: (t) => 1 - (1 - t) ** 3,
             lock: true,
-            onComplete: () => { moving = false; },
+            onComplete: () => {
+              if (next >= 0 && next < stepElements.length) showStep(next, true);
+              moving = false;
+            },
           });
         }
 
-        function handlesInput(event) {
+        function handlesInput(event, keyboard = true) {
+          const selector = keyboard
+            ? 'input, textarea, select, button, a, [contenteditable="true"], [data-lenis-prevent]'
+            : 'input, textarea, select, [contenteditable="true"], [data-lenis-prevent]';
           return !event.ctrlKey && !event.metaKey && !event.altKey &&
-            !(event.target instanceof Element && event.target.closest(
-              'input, textarea, select, button, a, [contenteditable="true"], [data-lenis-prevent]',
-            ));
+            !(event.target instanceof Element && event.target.closest(selector));
         }
 
         function onWheel({ deltaX, deltaY, event }) {
-          if (!isInside() || !handlesInput(event) || event.shiftKey || Math.abs(deltaX) > Math.abs(deltaY)) return;
+          if (!isInside() || !handlesInput(event, false) || event.shiftKey || Math.abs(deltaX) > Math.abs(deltaY)) return;
 
           event.preventDefault();
           const now = performance.now();
@@ -222,6 +231,7 @@ export default function SellerServiceSection({ scrollControl }) {
         window.addEventListener("keydown", onKeyDown);
 
         return () => {
+          transition?.kill();
           window.removeEventListener("keydown", onKeyDown);
           if (control?.onWheel === onWheel) control.onWheel = null;
           if (moving) {

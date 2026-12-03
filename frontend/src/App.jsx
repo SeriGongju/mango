@@ -18,7 +18,7 @@ export default function App() {
       <Header />
 
       <main>
-         <HeroSection />
+         <HeroSection scrollControl={scrollControl} />
         <SellerServiceSection scrollControl={scrollControl} />
        
          <StorySection />

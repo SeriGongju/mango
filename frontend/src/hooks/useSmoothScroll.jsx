@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/dist/ScrollTrigger.js";
 import "lenis/dist/lenis.css";
 
 export default function useSmoothScroll() {
-  const scrollControl = useRef({ instance: null, onWheel: null });
+  const scrollControl = useRef({ instance: null, beforeWheel: null, onWheel: null });
 
   useEffect(() => {
     const control = scrollControl.current;
@@ -20,6 +20,7 @@ export default function useSmoothScroll() {
       respectReducedMotion: true,
       virtualScroll: (data) => {
         if (data.event.type === "wheel") {
+          if (control.beforeWheel?.(data) === false) return false;
           return control.onWheel?.(data);
         }
       },

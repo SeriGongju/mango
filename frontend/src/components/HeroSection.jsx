@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 const desktopMotion =
   "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
 
-export default function HeroSection() {
+export default function HeroSection({ scrollControl }) {
   const heroRef = useRef(null);
   const stageRef = useRef(null);
   const carRef = useRef(null);
@@ -52,6 +52,7 @@ export default function HeroSection() {
 
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
+    const control = scrollControl?.current;
 
     media.add(desktopMotion, () => {
       const hero = heroRef.current;
@@ -66,6 +67,44 @@ export default function HeroSection() {
 
       const motion = { pullback: 0, pass: 0, return: 0 };
       let geometry;
+      let initialized = false;
+      let locked = false;
+      let heldScroll = 0;
+      let stoppedScroll;
+      let resumeScroll = false;
+      let rootStyles = [];
+      let touchStartY = 0;
+      let nativeScrollRequested = false;
+      let trigger;
+
+      function lockScroll() {
+        if (!initialized || locked) return;
+        locked = true;
+        heldScroll = Math.min(window.scrollY, trigger.start);
+        const root = document.documentElement;
+        rootStyles = ["overflow", "scrollbar-gutter"].map((name) => ({
+          name,
+          value: root.style.getPropertyValue(name),
+          priority: root.style.getPropertyPriority(name),
+        }));
+        root.style.setProperty("scrollbar-gutter", "stable");
+        stoppedScroll = control?.instance;
+        resumeScroll = stoppedScroll && !stoppedScroll.isStopped;
+        stoppedScroll?.scrollTo(heldScroll, { immediate: true, force: true });
+        stoppedScroll?.stop();
+        root.style.setProperty("overflow", "clip");
+        window.scrollTo(0, heldScroll);
+      }
+
+      function releaseScroll() {
+        if (!locked) return;
+        locked = false;
+        if (resumeScroll && control?.instance === stoppedScroll) stoppedScroll.start();
+        for (const { name, value, priority } of rootStyles) {
+          if (value) document.documentElement.style.setProperty(name, value, priority);
+          else document.documentElement.style.removeProperty(name);
+        }
+      }
 
       gsap.set(car, { x: 0 });
       gsap.set(words, { clipPath: "inset(0 0 0 0)" });
@@ -140,23 +179,11 @@ export default function HeroSection() {
       renderScene();
 
       const timeline = gsap.timeline({
+        paused: true,
         defaults: { ease: "none" },
         onUpdate: renderScene,
-        scrollTrigger: {
-          trigger: hero,
-          start: () => {
-            const stageTop = parseFloat(getComputedStyle(stage).top);
-            const heroTop = hero.getBoundingClientRect().top + window.scrollY;
-            return Math.max(0, heroTop - stageTop) + 32;
-          },
-          end: () => `+=${Math.max(1, hero.clientHeight - stage.clientHeight - 32)}`,
-          // Scrolling starts the drive; further wheel input cannot speed it up.
-          toggleActions: "play none none reverse",
-          onRefresh: () => {
-            measureScene();
-            renderScene();
-          },
-        },
+        onComplete: releaseScroll,
+        onInterrupt: releaseScroll,
       });
 
       timeline
@@ -216,7 +243,108 @@ export default function HeroSection() {
           duration: 0.24, ease: "sine.out",
         }, 3.08);
 
+      trigger = ScrollTrigger.create({
+        trigger: hero,
+        start: () => {
+          const stageTop = parseFloat(getComputedStyle(stage).top);
+          const heroTop = hero.getBoundingClientRect().top + window.scrollY;
+          return Math.max(0, heroTop - stageTop) + 32;
+        },
+        end: () => `+=${Math.max(1, hero.clientHeight - stage.clientHeight - 32)}`,
+        onEnter: (self) => {
+          if (initialized && self.isActive && !locked && timeline.progress() < 1) startDrive();
+        },
+        onLeave: () => {
+          if (initialized && nativeScrollRequested && !locked && timeline.progress() < 1) startDrive();
+        },
+        onEnterBack: () => {
+          if (initialized && !locked && timeline.progress() === 0) timeline.progress(1).pause();
+        },
+        onLeaveBack: () => {
+          if (initialized && !locked) timeline.reverse();
+        },
+        onRefresh: () => {
+          measureScene();
+          renderScene();
+        },
+      });
+
+      // A restored position below the hero should not restart its entrance.
+      if (window.scrollY > trigger.end) timeline.progress(1).pause();
+      initialized = true;
+
+      function canStartDrive() {
+        return timeline.progress() < 1 && window.scrollY <= trigger.end &&
+          window.scrollY >= Math.max(0, trigger.start - 32);
+      }
+
+      function startDrive() {
+        nativeScrollRequested = true;
+        lockScroll();
+        timeline.play();
+      }
+
+      function onWheel({ deltaX, deltaY, event }) {
+        if (event.ctrlKey || event.metaKey) return;
+        if (locked || (!event.shiftKey && deltaY > 0 && Math.abs(deltaY) > Math.abs(deltaX) && canStartDrive())) {
+          event.preventDefault();
+          if (!locked) startDrive();
+          return false;
+        }
+      }
+
+      function onKeyDown(event) {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
+        if (event.target instanceof Element && event.target.closest(
+          'input, textarea, select, button, a, [contenteditable="true"]',
+        )) return;
+        const forward = ["ArrowDown", "PageDown", "End", " "].includes(event.key) && !event.shiftKey;
+        const navigation = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key);
+        if ((locked && navigation) || (forward && canStartDrive())) {
+          event.preventDefault();
+          if (!locked) startDrive();
+        }
+      }
+
+      function onTouchStart(event) {
+        touchStartY = event.touches[0]?.clientY ?? 0;
+      }
+
+      function onPointerDown() {
+        if (canStartDrive()) nativeScrollRequested = true;
+      }
+
+      function onTouchMove(event) {
+        if (event.touches.length !== 1) return;
+        const delta = touchStartY - event.touches[0].clientY;
+        if (locked || (delta > 12 && canStartDrive())) {
+          event.preventDefault();
+          if (!locked) startDrive();
+        }
+      }
+
+      function holdPosition() {
+        if (locked && Math.abs(window.scrollY - heldScroll) > 1) window.scrollTo(0, heldScroll);
+      }
+
+      const previousBeforeWheel = control?.beforeWheel;
+      if (control) control.beforeWheel = onWheel;
+      window.addEventListener("keydown", onKeyDown, true);
+      window.addEventListener("pointerdown", onPointerDown, { passive: true, capture: true });
+      window.addEventListener("touchstart", onTouchStart, { passive: true });
+      window.addEventListener("touchmove", onTouchMove, { passive: false, capture: true });
+      window.addEventListener("scroll", holdPosition, { passive: true });
+      window.addEventListener("pagehide", releaseScroll);
+
       return () => {
+        releaseScroll();
+        if (control?.beforeWheel === onWheel) control.beforeWheel = previousBeforeWheel;
+        window.removeEventListener("keydown", onKeyDown, true);
+        window.removeEventListener("pointerdown", onPointerDown, true);
+        window.removeEventListener("touchstart", onTouchStart);
+        window.removeEventListener("touchmove", onTouchMove, true);
+        window.removeEventListener("scroll", holdPosition);
+        window.removeEventListener("pagehide", releaseScroll);
         car.style.removeProperty("transform");
         words.style.removeProperty("clip-path");
         intro.style.removeProperty("clip-path");
@@ -224,7 +352,7 @@ export default function HeroSection() {
     });
 
     return () => media.revert();
-  }, []);
+  }, [scrollControl]);
 
   return (
     <section

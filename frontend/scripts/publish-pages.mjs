@@ -1,6 +1,6 @@
 import { cp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const dist = join(root, "frontend", "dist");
@@ -10,8 +10,13 @@ async function includeBuildFile(source, destination) {
   if (info.isFile() && info.size <= 1024) {
     const contents = await readFile(source, "utf8");
     if (contents.startsWith("version https://git-lfs.github.com/spec/v1\n")) {
+      const asset = relative(dist, source);
+      if (asset !== join("videos", "mangocar-intro.mp4")) {
+        throw new Error(`Git LFS content is missing for ${asset}. Download the original before publishing.`);
+      }
+      // This video is streamed directly from GitHub media by App.jsx.
       await rm(destination, { force: true });
-      console.log(`Skipped Git LFS pointer: ${source}`);
+      console.log(`Video uses GitHub media; excluding its local LFS pointer: ${asset}`);
       return false;
     }
   }

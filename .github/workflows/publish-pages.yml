@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
   pages: write
 
@@ -51,9 +52,28 @@ jobs:
             git push origin HEAD:main
           fi
 
-      # GITHUB_TOKEN commits do not automatically trigger branch-based Pages.
+      # Retire older deployments and explicitly request Pages when needed.
       - name: Publish the updated branch
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh api --method POST "repos/${GH_REPO}/pages/builds"
+        run: |
+          target_sha="$(git rev-parse HEAD)"
+          stale_runs="$(gh run list --workflow pages-build-deployment --limit 30 \
+            --json databaseId,headSha,status \
+            --jq ".[] | select(.headSha != \"${target_sha}\" and .status != \"completed\") | .databaseId")"
+          for run_id in $stale_runs; do
+            if ! gh run cancel "$run_id"; then
+              status="$(gh run view "$run_id" --json status --jq .status)"
+              test "$status" = "completed"
+            fi
+          done
+
+          existing_run="$(gh run list --workflow pages-build-deployment --limit 30 \
+            --json databaseId,headSha,status,conclusion \
+            --jq ".[] | select(.headSha == \"${target_sha}\" and (.status != \"completed\" or .conclusion == \"success\")) | .databaseId")"
+          if test -n "$existing_run"; then
+            echo "Pages deployment already exists for ${target_sha}."
+          else
+            gh api --method POST "repos/${GH_REPO}/pages/builds"
+          fi

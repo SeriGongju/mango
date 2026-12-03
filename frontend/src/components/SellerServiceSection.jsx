@@ -7,9 +7,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const steps = [
   { text: "50억 원", subtext: "자본금" },
-  { text: "00 +", subtext: "수출 국가" },
-  { text: "0,000 +", subtext: "누적 판매 차량" },
-  { text: "대금 수령", subtext: "누적 매출" },
+  { text: "50개국 +", subtext: "수출 국가" },
+  { text: "13,000대 +", subtext: "누적 판매 차량" },
+  { text: "1200억원 +", subtext: "2026 매출" },
 ];
 
 function StepText({ text }) {
@@ -115,7 +115,6 @@ export default function SellerServiceSection({ scrollControl }) {
           );
           timeline.addLabel(`step-${index}`, index);
         });
-        // Reserve the last segment for reading the final card before unpinning.
         timeline.to({}, { duration: 1 }, stepElements.length - 1);
 
         function showStep(index) {

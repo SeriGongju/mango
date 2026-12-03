@@ -361,7 +361,11 @@ const STORY_SCROLL_SCALE = 1 + RISE_START * (ENTRY_SCROLL_MULTIPLIER - 1);
 
 // Give the falling cards more scroll distance while preserving collision speed.
 function stretchEntrance(progress) {
-  return (progress + Math.min(progress, RISE_START) * (ENTRY_SCROLL_MULTIPLIER - 1)) / STORY_SCROLL_SCALE;
+  return (
+    (progress +
+      Math.min(progress, RISE_START) * (ENTRY_SCROLL_MULTIPLIER - 1)) /
+    STORY_SCROLL_SCALE
+  );
 }
 
 function restoreProgress(progress) {
@@ -408,7 +412,10 @@ function useCardAnimation(sectionRef, effect, sources) {
     const bind = (element, name, start, end, ease = "linear") => {
       element.classList.add("mango-cards__motion");
       element.style.setProperty("--motion-name", name);
-      element.style.setProperty("--motion-start", String(stretchEntrance(start)));
+      element.style.setProperty(
+        "--motion-start",
+        String(stretchEntrance(start)),
+      );
       element.style.setProperty("--motion-end", String(stretchEntrance(end)));
       element.style.setProperty("--motion-ease", ease);
     };
@@ -424,7 +431,10 @@ function useCardAnimation(sectionRef, effect, sources) {
             clamp((progress - start) / (end - start)) * 1000;
         }
       }
-      landingFeedback.update(restoreProgress(progress), restoreProgress(rawProgress));
+      landingFeedback.update(
+        restoreProgress(progress),
+        restoreProgress(rawProgress),
+      );
     };
     const requestScene = () => {
       if (!frame) frame = requestAnimationFrame(renderScene);
@@ -636,7 +646,9 @@ function useCardAnimation(sectionRef, effect, sources) {
         top: section.getBoundingClientRect().top + scrollY,
         distance: Math.max(1, section.offsetHeight - innerHeight),
       };
-      landingFeedback.sync(restoreProgress(clamp((scrollY - bounds.top) / bounds.distance)));
+      landingFeedback.sync(
+        restoreProgress(clamp((scrollY - bounds.top) / bounds.distance)),
+      );
       if (!usesNative) {
         const byTarget = new Map();
         for (const animation of section.getAnimations({ subtree: true })) {
@@ -906,12 +918,19 @@ function MangoCardInteraction({
                 <div className="mango-cards__landing">
                   <article className="mango-cards__web">
                     <div className="mango-cards__web__copy">
-                      <h3 className="mango-cards__web__title">망고카에선</h3>
+                      <h2 className="mango-cards__web__title">망고카에선</h2>
+      
+                        <h3>자체 해운·물류 인프라 </h3>
                       <p className="mango-cards__web__desc">
-                        망고카는 자체 해운·물류 인프라를 통한 경쟁력 있는 운임과
-                        안정적인 선적, 유연한 결제 조건, 풍부한 차량 매물을
-                        바탕으로 더욱 효율적이고 신뢰할 수 있는 차량 구매 환경을
-                        제공합니다.
+                       그룹 보유 Ro-Ro 선박 6척, 자체 쇼링장 및 글로벌 선사 네트워크를 기반으로 경쟁력 있는 운임과 안정적인 선복 확보 지원
+                      </p>
+                       <h3>유연한 결제 조건 </h3>
+                      <p className="mango-cards__web__desc">
+                       T/T, L/C, CREDIT 등 다양한 결제 방식과 MANGO PAY를 통한 선적 확인 후 결제 지원
+                      </p>
+                       <h3>유연한 결제 조건 </h3>
+                      <p className="mango-cards__web__desc">
+                       자체 보유 재고와 국내 주요 중고차 플랫폼 및 경매장 네트워크를 기반으로 다양한 차량 구매 선택지 제공
                       </p>
                       {/* <p className="mango-cards__web__desc">유연한 결제 조건</p>
                       <p className="mango-cards__web__desc">풍부한 차량 매물</p> */}

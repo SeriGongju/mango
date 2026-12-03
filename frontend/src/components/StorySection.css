@@ -217,9 +217,10 @@
 
 .mango-cards__web__desc {
   margin: 19px 0 0;
-  font-size: 20px;
+  font-size: 16px;
   line-height: 1.4;
   letter-spacing: -0.025em;
+  color:#FFF3E0;
 }
 
 .mango-cards__web__mark {
@@ -873,7 +874,7 @@
   right: clamp(20px, 3vw, 36px);
   bottom: clamp(20px, 3vw, 36px);
   display: block;
-  width: clamp(96px, 12vw, 156px);
+  width: clamp(96px, 11vw, 140px);
   height: auto;
   pointer-events: none;
 }

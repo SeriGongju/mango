@@ -23,7 +23,7 @@
   pointer-events: none;
   user-select: none;
   align-content: center;
-  row-gap: clamp(16px, 2vw, 24px);
+  column-gap: clamp(20px, 2.5vw, 48px);
 }
 
 .partners__track {
@@ -203,4 +203,11 @@
 
 .partners > .partners__marquee {
   grid-area: 2 / 1;
+}
+.partners__row--network .partners__logo img {
+  display: block;
+  width: 160px;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
 }

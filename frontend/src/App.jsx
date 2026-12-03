@@ -34,7 +34,7 @@ export default function App() {
           endText="망고카"
         />  */}
         <ClosingSection
-  videoSrc={`${import.meta.env.BASE_URL}videos/mangocar-intro.mp4`}
+  videoSrc="https://media.githubusercontent.com/media/SeriGongju/mango/main/frontend/public/videos/mangocar-intro.mp4"
   posterSrc={`${import.meta.env.BASE_URL}videos/mangocar-intro.png`}
   vehiclesHref="/vehicles"
 />

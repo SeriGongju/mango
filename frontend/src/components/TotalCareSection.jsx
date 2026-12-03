@@ -14,7 +14,7 @@ const services = [
     image: "inspection.jpg",
   },
   {
-    title: "자체 진단 시스템 MIT, 투명앟 차량 정보",
+    title: "자체 진단 시스템 MIT, 투명한 차량 정보",
     description:
       "전문 인력과 자체 진단 기술을 통해 차량의 현재 상태를 확인할 수 있습니다.",
     detailsLabel: "자세히 보기 →",

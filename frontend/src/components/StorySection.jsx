@@ -919,18 +919,22 @@ function MangoCardInteraction({
                   <article className="mango-cards__web">
                     <div className="mango-cards__web__copy">
                       <h2 className="mango-cards__web__title">망고카에선</h2>
-      
-                        <h3>자체 해운·물류 인프라 </h3>
+
+                      <h3>자체 해운·물류 인프라 </h3>
                       <p className="mango-cards__web__desc">
-                       그룹 보유 Ro-Ro 선박 6척, 자체 쇼링장 및 글로벌 선사 네트워크를 기반으로 경쟁력 있는 운임과 안정적인 선복 확보 지원
+                        그룹 보유 Ro-Ro 선박 6척, 자체 쇼링장 및 글로벌 선사
+                        네트워크를 기반으로 경쟁력 있는 운임과 안정적인 선복
+                        확보 지원
                       </p>
-                       <h3>유연한 결제 조건 </h3>
+                      <h3>유연한 결제 조건 </h3>
                       <p className="mango-cards__web__desc">
-                       T/T, L/C, CREDIT 등 다양한 결제 방식과 MANGO PAY를 통한 선적 확인 후 결제 지원
+                        T/T, L/C, CREDIT 등 다양한 결제 방식과 MANGO PAY를 통한
+                        선적 확인 후 결제 지원
                       </p>
-                       <h3>유연한 결제 조건 </h3>
+                      <h3>유연한 결제 조건 </h3>
                       <p className="mango-cards__web__desc">
-                       자체 보유 재고와 국내 주요 중고차 플랫폼 및 경매장 네트워크를 기반으로 다양한 차량 구매 선택지 제공
+                        자체 보유 재고와 국내 주요 중고차 플랫폼 및 경매장
+                        네트워크를 기반으로 다양한 차량 구매 선택지 제공
                       </p>
                       {/* <p className="mango-cards__web__desc">유연한 결제 조건</p>
                       <p className="mango-cards__web__desc">풍부한 차량 매물</p> */}

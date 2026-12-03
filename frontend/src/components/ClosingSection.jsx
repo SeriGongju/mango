@@ -27,8 +27,8 @@ export default function ClosingSection({
         <header className="closing__intro">
           <h2 id="closing-title">영상으로 만나는 망고카</h2>
           <p>
-            차량 구매부터 선적까지, 망고카의 실제 거래 과정을 영상으로
-            확인해 보세요.
+            차량 구매부터 선적까지, 망고카의 실제 거래 과정을 영상으로 확인해
+            보세요.
           </p>
         </header>
 
@@ -66,9 +66,7 @@ export default function ClosingSection({
         </div>
 
         <div className="closing__cta">
-          <h3>
-            글로벌 중고차 거래의시작, 망고카
-          </h3>
+          <h3>글로벌 중고차 거래의시작, 망고카</h3>
           <p>망고카에서 다양한 한국 중고차를 만나보세요.</p>
 
           <a className="closing__link" href={vehiclesHref}>

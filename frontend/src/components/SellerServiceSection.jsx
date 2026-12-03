@@ -41,13 +41,20 @@ export default function SellerServiceSection({ scrollControl }) {
       () => {
         const inner = section.querySelector(".seller-service__inner");
         const headerHeight = () =>
-          document.querySelector(".site-header")?.getBoundingClientRect().height ?? 0;
+          document.querySelector(".site-header")?.getBoundingClientRect()
+            .height ?? 0;
 
-        if (inner.getBoundingClientRect().height + 64 > window.innerHeight - headerHeight()) {
+        if (
+          inner.getBoundingClientRect().height + 64 >
+          window.innerHeight - headerHeight()
+        ) {
           return;
         }
 
-        section.style.setProperty("--seller-header-height", `${headerHeight()}px`);
+        section.style.setProperty(
+          "--seller-header-height",
+          `${headerHeight()}px`,
+        );
         section.classList.add("seller-service--stepped");
 
         const stepElements = gsap.utils.toArray(
@@ -56,7 +63,11 @@ export default function SellerServiceSection({ scrollControl }) {
         );
         const characters = section.querySelectorAll(".seller-service__char");
         const line = section.querySelector(".seller-service__line-fill");
-        const stepDistance = () => Math.max(220, Math.round((window.innerHeight - headerHeight()) * 0.5));
+        const stepDistance = () =>
+          Math.max(
+            220,
+            Math.round((window.innerHeight - headerHeight()) * 0.5),
+          );
         let activeStep = -1;
         let moving = false;
         let transition;
@@ -65,11 +76,18 @@ export default function SellerServiceSection({ scrollControl }) {
         let gestureDelta = 0;
 
         gsap.set(stepElements, { "--step-active": 0, "--step-focus": 0 });
-        gsap.set(stepElements.slice(1), { y: 14, scale: 0.988, transformOrigin: "left center" });
+        gsap.set(stepElements.slice(1), {
+          y: 14,
+          scale: 0.988,
+          transformOrigin: "left center",
+        });
         gsap.set(characters, { opacity: 0, y: 8 });
         gsap.set(line, { scaleY: 0 });
         gsap.set(stepElements[0], { "--step-active": 1, "--step-focus": 1 });
-        gsap.set(stepElements[0].querySelectorAll(".seller-service__char"), { opacity: 1, y: 0 });
+        gsap.set(stepElements[0].querySelectorAll(".seller-service__char"), {
+          opacity: 1,
+          y: 0,
+        });
 
         const timeline = gsap.timeline({ paused: true });
         timeline.addLabel("step-0", 0);
@@ -80,15 +98,25 @@ export default function SellerServiceSection({ scrollControl }) {
           const arrival = index - 0.98;
           const stepCharacters = step.querySelectorAll(".seller-service__char");
 
-          timeline.to(line, {
-            scaleY: index / (stepElements.length - 1),
-            duration: 0.98,
-            ease: "none",
-          }, arrival);
+          timeline.to(
+            line,
+            {
+              scaleY: index / (stepElements.length - 1),
+              duration: 0.98,
+              ease: "none",
+            },
+            arrival,
+          );
 
-          timeline.to(stepElements[index - 1], {
-            "--step-focus": 0, duration: 0.65, ease: "sine.inOut",
-          }, arrival);
+          timeline.to(
+            stepElements[index - 1],
+            {
+              "--step-focus": 0,
+              duration: 0.65,
+              ease: "sine.inOut",
+            },
+            arrival,
+          );
 
           timeline.to(
             step,
@@ -101,7 +129,11 @@ export default function SellerServiceSection({ scrollControl }) {
             arrival,
           );
 
-          timeline.to(step, { y: 0, scale: 1, duration: 0.98, ease: "power3.out" }, arrival);
+          timeline.to(
+            step,
+            { y: 0, scale: 1, duration: 0.98, ease: "power3.out" },
+            arrival,
+          );
 
           timeline.to(
             stepCharacters,
@@ -129,10 +161,11 @@ export default function SellerServiceSection({ scrollControl }) {
 
           transition?.kill();
           if (immediate) timeline.seek(`step-${index}`).pause();
-          else transition = timeline.tweenTo(`step-${index}`, {
-            duration: 0.8,
-            ease: "power2.out",
-          });
+          else
+            transition = timeline.tweenTo(`step-${index}`, {
+              duration: 0.8,
+              ease: "power2.out",
+            });
         }
 
         const trigger = ScrollTrigger.create({
@@ -150,20 +183,37 @@ export default function SellerServiceSection({ scrollControl }) {
           },
           onUpdate: (self) => {
             if (!moving) {
-              showStep(gsap.utils.clamp(0, stepElements.length - 1,
-                Math.round((self.scroll() - self.start) / stepDistance())));
+              showStep(
+                gsap.utils.clamp(
+                  0,
+                  stepElements.length - 1,
+                  Math.round((self.scroll() - self.start) / stepDistance()),
+                ),
+              );
             }
           },
           onRefresh: () => {
-            section.style.setProperty("--seller-header-height", `${headerHeight()}px`);
+            section.style.setProperty(
+              "--seller-header-height",
+              `${headerHeight()}px`,
+            );
           },
         });
 
-        showStep(gsap.utils.clamp(0, stepElements.length - 1,
-          Math.round((trigger.scroll() - trigger.start) / stepDistance())), true);
+        showStep(
+          gsap.utils.clamp(
+            0,
+            stepElements.length - 1,
+            Math.round((trigger.scroll() - trigger.start) / stepDistance()),
+          ),
+          true,
+        );
 
         function isInside() {
-          return window.scrollY >= trigger.start - 2 && window.scrollY <= trigger.end + 2;
+          return (
+            window.scrollY >= trigger.start - 2 &&
+            window.scrollY <= trigger.end + 2
+          );
         }
 
         function goToStep(direction) {
@@ -171,9 +221,12 @@ export default function SellerServiceSection({ scrollControl }) {
           if (!scroll || moving) return;
 
           const next = activeStep + direction;
-          const target = next < 0 ? trigger.start - 96
-            : next >= stepElements.length ? trigger.end + 96
-              : trigger.start + next * stepDistance() + 1;
+          const target =
+            next < 0
+              ? trigger.start - 96
+              : next >= stepElements.length
+                ? trigger.end + 96
+                : trigger.start + next * stepDistance() + 1;
 
           moving = true;
           if (next >= 0 && next < stepElements.length) showStep(next);
@@ -192,12 +245,22 @@ export default function SellerServiceSection({ scrollControl }) {
           const selector = keyboard
             ? 'input, textarea, select, button, a, [contenteditable="true"], [data-lenis-prevent]'
             : 'input, textarea, select, [contenteditable="true"], [data-lenis-prevent]';
-          return !event.ctrlKey && !event.metaKey && !event.altKey &&
-            !(event.target instanceof Element && event.target.closest(selector));
+          return (
+            !event.ctrlKey &&
+            !event.metaKey &&
+            !event.altKey &&
+            !(event.target instanceof Element && event.target.closest(selector))
+          );
         }
 
         function onWheel({ deltaX, deltaY, event }) {
-          if (!isInside() || !handlesInput(event, false) || event.shiftKey || Math.abs(deltaX) > Math.abs(deltaY)) return;
+          if (
+            !isInside() ||
+            !handlesInput(event, false) ||
+            event.shiftKey ||
+            Math.abs(deltaX) > Math.abs(deltaY)
+          )
+            return;
 
           event.preventDefault();
           const now = performance.now();
@@ -218,10 +281,15 @@ export default function SellerServiceSection({ scrollControl }) {
         }
 
         function onKeyDown(event) {
-          if (!isInside() || !handlesInput(event) || event.defaultPrevented) return;
+          if (!isInside() || !handlesInput(event) || event.defaultPrevented)
+            return;
           const direction = ["ArrowDown", "PageDown", " "].includes(event.key)
-            ? (event.shiftKey ? -1 : 1)
-            : ["ArrowUp", "PageUp"].includes(event.key) ? -1 : 0;
+            ? event.shiftKey
+              ? -1
+              : 1
+            : ["ArrowUp", "PageUp"].includes(event.key)
+              ? -1
+              : 0;
           if (!direction) return;
           event.preventDefault();
           goToStep(direction);

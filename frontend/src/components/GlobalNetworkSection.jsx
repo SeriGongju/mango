@@ -11,7 +11,7 @@ const locations = [
     label: "MANGOCAR HEADQUARTERS",
     description: "사업 운영 및 국내외 영업 총괄",
     address: "서울특별시 영등포구 선유로 146, 이앤씨드림타워",
-    image: "korea-headquarters.png",
+    image: "korea-headquarters.jpg",
   },
   {
     name: "컨테이너 쇼링장",

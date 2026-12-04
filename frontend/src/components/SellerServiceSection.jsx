@@ -326,7 +326,7 @@ export default function SellerServiceSection({ scrollControl }) {
             <br />
             <span className="seller-service__emphasis">
               <span className="seller-service__highlight" aria-hidden="true" />
-              <span>글로벌 수출 플랫폼</span>
+              <span>글로벌 수출 플랫폼 망고카</span>
             </span>
           </h2>
           <p>

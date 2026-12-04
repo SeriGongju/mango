@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/dist/ScrollTrigger.js";
 import "./GlobalNetworkSection.css";
 
 gsap.registerPlugin(ScrollTrigger);
+
 const locations = [
   {
     name: "한국 본사",
@@ -62,6 +63,7 @@ export default function GlobalNetworkSection() {
       const copy = scenes.map((scene) =>
         scene.querySelectorAll(".global-network__scene-copy"),
       );
+
       const travelX = () => section.clientWidth * 0.24;
       const travelY = () => section.clientHeight * 0.82;
 
@@ -71,7 +73,13 @@ export default function GlobalNetworkSection() {
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: section,
-          start: "top top",
+          start: () => {
+            const headerHeight = getComputedStyle(section)
+              .getPropertyValue("--network-header-height")
+              .trim();
+
+            return `top ${headerHeight || "144px"}`;
+          },
           end: () =>
             `+=${Math.round(section.clientHeight * (scenes.length + 0.5))}`,
           pin: true,
@@ -125,7 +133,11 @@ export default function GlobalNetworkSection() {
             { autoAlpha: 0, duration: 0.15 },
             start + 0.48,
           )
-          .to(numbers[index], { autoAlpha: 1, duration: 0.15 }, start + 0.63);
+          .to(
+            numbers[index],
+            { autoAlpha: 1, duration: 0.15 },
+            start + 0.63,
+          );
       });
 
       timeline.to({}, { duration: 0.65 });
@@ -146,24 +158,24 @@ export default function GlobalNetworkSection() {
         </h2>
 
         <div className="global-network__scenes">
-          {locations.map((location, index) => (
-            <article className="global-network__scene" key={location.name}>
+          {locations.map(({ name, label, description, address, image }, index) => (
+            <article className="global-network__scene" key={name}>
               <header className="global-network__scene-copy">
-                <h3>{location.name}</h3>
+                <h3>{name}</h3>
               </header>
 
               <div className="global-network__photo">
                 <img
-                  src={`${import.meta.env.BASE_URL}global-network/${location.image}`}
+                  src={`${import.meta.env.BASE_URL}global-network/${image}`}
                   alt=""
                   draggable={false}
                 />
               </div>
 
               <div className="global-network__scene-copy global-network__details">
-                <p className="global-network__label">{location.label}</p>
-                <h2>{location.description}</h2>
-                <p className="global-network__address">{location.address}</p>
+                <p className="global-network__label">{label}</p>
+                <h2>{description}</h2>
+                <p className="global-network__address">{address}</p>
               </div>
 
               <span className="global-network__number" aria-hidden="true">

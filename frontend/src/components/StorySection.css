@@ -7,6 +7,8 @@
 }
 
 .mango-cards {
+  --story-header-height: var(--header-height, 144px);
+  --story-viewport-height: calc(100svh - var(--story-header-height));
   --mango-accent: #ff9400;
   --mango-accent-rgb: 255 148 0;
   --mango-background: #fffaf3;
@@ -33,8 +35,8 @@
 
 .mango-cards__inner {
   position: relative;
-  width: min(calc(100% - 96px), 1440px);
-  min-height: 100svh;
+  width: min(1440px, calc(100% - 48px));
+  min-height: var(--story-viewport-height);
   margin-inline: auto;
   display: flex;
   align-items: center;
@@ -383,12 +385,13 @@
   .mango-cards.is-animated {
     height: var(--track-height, 300svh);
     view-timeline: --mango-progress block;
+    view-timeline-inset: var(--story-header-height) 0px;
   }
 
   .is-animated .mango-cards__stage {
     position: sticky;
-    top: var(--sticky-top, 0px);
-    height: var(--stage-height, 100svh);
+    top: var(--sticky-top, var(--story-header-height));
+    height: var(--stage-height, var(--story-viewport-height));
   }
 
   .is-animated .mango-cards__inner {
@@ -463,14 +466,19 @@
   }
 }
 
+@media (max-width: 767px) {
+  .mango-cards__inner {
+    width: calc(100% - 32px);
+  }
+}
+
 @media (max-width: 900px) {
   .mango-cards__inner {
-    width: 100%;
     flex-direction: column;
     align-items: stretch;
     justify-content: center;
     gap: 30px;
-    padding: 90px 24px 64px;
+    padding-block: 90px 64px;
   }
 
   .mango-cards__copy {

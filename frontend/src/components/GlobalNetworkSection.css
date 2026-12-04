@@ -1,5 +1,7 @@
 .global-network {
   --network-accent: #2e597a;
+  --network-header-height: var(--header-height, 144px);
+  --network-viewport-height: calc(100svh - var(--network-header-height));
 
   position: relative;
   box-sizing: border-box;
@@ -91,17 +93,14 @@
 
 @media (min-width: 900px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
   .global-network {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center;
-    min-height: 100svh;
     padding-block: 0;
   }
 
   .global-network__inner {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    min-height: 100svh;
+    min-height: var(--network-viewport-height);
   }
 
   .global-network__title {
@@ -127,7 +126,7 @@
   }
 
   .global-network__photo {
-    height: clamp(340px, 58svh, 650px);
+    height: min(650px, calc(var(--network-viewport-height) * 0.7));
     aspect-ratio: auto;
   }
 

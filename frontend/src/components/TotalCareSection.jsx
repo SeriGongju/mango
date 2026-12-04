@@ -5,12 +5,14 @@ import "./TotalCareSection.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const motionQuery =
+  "(min-width: 900px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)";
+
 const services = [
   {
     title: "풍부한 차량 매물, 원하는 차량을 한곳에서",
     description:
       "망고카 자체 보유 재고와 국내 셀러 및 주요 경매장 네트워크를 기반으로 다양한 차종, 연식, 가격대의 차량을 제공합니다.",
-    // note: "승용차, 승합차, SUV 차종 진단 가능",
     image: "inspection.jpg",
   },
   {
@@ -24,14 +26,12 @@ const services = [
     title: "망고페이, 빠른 정산과 안정적인 자금 회전",
     description:
       "망고카가 해외 바이어의 결제 전 차량 대금을 선지급하여 셀러의 자금 부담을 줄이고, 원활한 재고 회전과 안정적인 판매 환경을 제공합니다.",
-    // note: "서비스 이용은 셀러와 바이어의 동의 및 이용 약정에 따라 진행됩니다.",
     image: "mangopay.png",
   },
   {
     title: "차별화된 해운·물류 인프라, 안정적인 글로벌 운송",
     description:
       "Ro-Ro 및 컨테이너 운송과 차량 보관·선적 관리 인프라를 기반으로 전 세계 다양한 국가로 안정적인 차량 운송을 지원합니다.",
-    // note: "RORO 선박 (모회사 보유 6척) / 자체 쇼링장 (전문적인 차량 적입 및 고정) / 컨테이너 운송(다양한 국가로의 운송) / 항만 운영 (차량 입고부터 선적까지 관리)",
     image: "storage.jpg",
   },
 ];
@@ -43,64 +43,68 @@ export default function TotalCareSection() {
     const section = sectionRef.current;
     const media = gsap.matchMedia();
 
-    media.add(
-      "(min-width: 900px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        const cards = gsap.utils.toArray(".total-care__card", section);
+    media.add(motionQuery, () => {
+      const cards = gsap.utils.toArray(".total-care__card", section);
 
-        gsap.set(cards.slice(1), {
-          autoAlpha: 0,
-          y: 64,
-          rotation: 5,
-          scale: 0.94,
-        });
+      gsap.set(cards.slice(1), {
+        autoAlpha: 0,
+        y: 64,
+        rotation: 5,
+        scale: 0.94,
+      });
 
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: "+=240%",
-            pin: true,
-            scrub: 0.65,
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: () => {
+            const headerHeight = getComputedStyle(section)
+              .getPropertyValue("--total-care-header-height")
+              .trim();
+
+            return `top ${headerHeight || "144px"}`;
           },
-        });
+          end: "+=240%",
+          pin: true,
+          scrub: 0.65,
+          invalidateOnRefresh: true,
+        },
+      });
 
-        timeline.to({}, { duration: 0.65 });
+      timeline.to({}, { duration: 0.65 });
 
-        cards.slice(1).forEach((card, index) => {
-          const swap = `swap-${index}`;
+      cards.slice(1).forEach((card, index) => {
+        const swap = `swap-${index}`;
 
-          timeline
-            .addLabel(swap)
-            .to(
-              cards[index],
-              {
-                x: -28,
-                y: -36,
-                rotation: -5,
-                scale: 0.97,
-                autoAlpha: 0,
-                duration: 0.65,
-                ease: "sine.inOut",
-              },
-              swap,
-            )
-            .to(
-              card,
-              {
-                y: 0,
-                rotation: 0,
-                scale: 1,
-                autoAlpha: 1,
-                duration: 0.75,
-                ease: "sine.inOut",
-              },
-              `${swap}+=0.08`,
-            )
-            .to({}, { duration: 0.72 });
-        });
-      },
-    );
+        timeline
+          .addLabel(swap)
+          .to(
+            cards[index],
+            {
+              x: -28,
+              y: -36,
+              rotation: -5,
+              scale: 0.97,
+              autoAlpha: 0,
+              duration: 0.65,
+              ease: "sine.inOut",
+            },
+            swap,
+          )
+          .to(
+            card,
+            {
+              y: 0,
+              rotation: 0,
+              scale: 1,
+              autoAlpha: 1,
+              duration: 0.75,
+              ease: "sine.inOut",
+            },
+            `${swap}+=0.08`,
+          )
+          .to({}, { duration: 0.72 });
+      });
+    });
 
     return () => media.revert();
   }, []);
@@ -115,9 +119,6 @@ export default function TotalCareSection() {
             차량 확보부터 진단, 결제, 운송까지 중고차 수출의 모든 과정에
             망고카가 함께합니다.
           </p>
-          {/* <p className="total-care__note">
-            별도 요청 시 전체 서비스를 진행합니다.
-          </p> */}
         </header>
 
         <div className="total-care__cards">
@@ -127,17 +128,16 @@ export default function TotalCareSection() {
                 src={`${import.meta.env.BASE_URL}total-care/${image}`}
                 alt=""
               />
+
               <div className="total-care__card-copy">
                 <h3>{title}</h3>
-                <p>{description}</p>
+                <p className="total-care__card-description">{description}</p>
                 {note && <p className="total-care__note">{note}</p>}
-
                 {detailsLabel && (
                   <p className="total-care__note total-care__details">
                     {detailsLabel}
                   </p>
                 )}
-                {/* <p className="total-care__note">{note}</p> */}
               </div>
             </article>
           ))}

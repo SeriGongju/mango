@@ -11,18 +11,21 @@ const MANGO_SOURCES = [
   {
     label: "INFRASTRUCTURE",
     title: "해운·물류 인프라 부족",
+    highlight: "인프라 부족",
     icon: infrastructureIcon,
     detail: "외부 선사 의존 및 운임 협상력 제한",
   },
   {
     label: "PAYMENT",
     title: "까다로운 결제 조건",
+    highlight: "까다로운",
     icon: paymentIcon,
     detail: "선결제 중심의 제한적인 결제 방식",
   },
   {
     label: "INVENTORY",
     title: "한정된 차량 재고",
+    highlight: "한정된",
     icon: vehicleStockIcon,
     detail: "제한적인 차량 소싱 및 매물 다양성 부족",
   },
@@ -466,7 +469,12 @@ function useCardAnimation(sectionRef, effect, sources) {
           Math.max(list.offsetHeight, webHeight) +
           padding
         : Math.max(list.offsetHeight, webHeight) + padding;
-      const stageHeight = Math.max(innerHeight, Math.ceil(requiredHeight));
+      const headerHeight = Math.max(
+        0,
+        parseFloat(getComputedStyle(section).getPropertyValue("--story-header-height")) || 0,
+      );
+      const availableHeight = Math.max(1, window.innerHeight - headerHeight);
+      const stageHeight = Math.max(availableHeight, Math.ceil(requiredHeight));
       const fromY =
         effect === "A"
           ? 720
@@ -479,7 +487,7 @@ function useCardAnimation(sectionRef, effect, sources) {
       section.style.setProperty("--stage-height", `${stageHeight}px`);
       section.style.setProperty(
         "--sticky-top",
-        `${Math.min(0, innerHeight - stageHeight)}px`,
+        `${headerHeight + Math.min(0, availableHeight - stageHeight)}px`,
       );
       const trackHeight = `${stageHeight + innerHeight * (effect === "A" ? 1.2 : 2.25) * STORY_SCROLL_SCALE}px`;
       section.style.setProperty("--track-height", trackHeight);
@@ -643,8 +651,8 @@ function useCardAnimation(sectionRef, effect, sources) {
       section.classList.add("is-animated");
 
       bounds = {
-        top: section.getBoundingClientRect().top + scrollY,
-        distance: Math.max(1, section.offsetHeight - innerHeight),
+        top: section.getBoundingClientRect().top + scrollY - headerHeight,
+        distance: Math.max(1, section.offsetHeight - availableHeight),
       };
       landingFeedback.sync(
         restoreProgress(clamp((scrollY - bounds.top) / bounds.distance)),
@@ -761,13 +769,24 @@ const SHARDS = createShards();
 
 function SourceCardView({ item, fragment = false, contact = false }) {
   const Heading = fragment ? "p" : "h3";
+  const highlightIndex = item.highlight ? item.title.indexOf(item.highlight) : -1;
   return (
     <article
       className={`mango-cards__card${fragment ? " mango-cards__shard-copy" : ""}`}
     >
       <div className="mango-cards__card__head">
         <p className="mango-cards__card__en">{item.label}</p>
-        <Heading className="mango-cards__card__name">{item.title}</Heading>
+        <Heading className="mango-cards__card__name">
+          {highlightIndex < 0 ? (
+            item.title
+          ) : (
+            <>
+              {item.title.slice(0, highlightIndex)}
+              <span style={{ color: "#c62828" }}>{item.highlight}</span>
+              {item.title.slice(highlightIndex + item.highlight.length)}
+            </>
+          )}
+        </Heading>
         <img
           className="mango-cards__card__icon"
           src={item.icon}

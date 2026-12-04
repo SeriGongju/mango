@@ -1,26 +1,26 @@
 .total-care {
+  --total-care-header-height: var(--header-height, 144px);
+  --total-care-viewport-height: calc(100svh - var(--total-care-header-height));
+
   box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  padding: clamp(56px, 8vw, 112px) 0;
+  width: 100%;
+  padding-block: clamp(56px, 8vw, 112px);
   overflow: hidden;
-  color: var(--text);
+  color: var(--text, #18171c);
   font-family: Pretendard, system-ui, sans-serif;
 }
 
 .total-care__inner.layout-inner {
   box-sizing: border-box;
-  width: calc(100% - 48px);
-  max-width: 1440px;
-  margin-inline: auto;
-  padding-inline: 0;
-}
-
-.total-care__inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 32px;
+  width: min(1440px, calc(100% - 48px));
+  margin-inline: auto;
+  padding-inline: 0;
 }
 
 .total-care__label {
@@ -32,7 +32,7 @@
 .total-care__copy h2 {
   max-width: 12em;
   margin: 0;
-  color: var(--text, #18171c);
+  color: inherit;
   font-size: clamp(32px, 4.6vw, 52px);
   line-height: 1.14;
   letter-spacing: -0.055em;
@@ -41,20 +41,16 @@
 
 .total-care__description,
 .total-care__note,
-.total-care__card-copy > p:not(.total-care__note) {
+.total-care__card-description {
   font-size: 16px;
   line-height: 1.55;
   word-break: keep-all;
 }
 
-.total-care__description,
-.total-care__note {
-  color: #666;
-}
-
 .total-care__description {
   max-width: 34ch;
   margin: 20px 0 12px;
+  color: #666;
 }
 
 .total-care__cards {
@@ -92,15 +88,20 @@
 
 .total-care__card h3 {
   margin: 0;
-  color: var(--text, #18171c);
+  color: inherit;
   font-size: 22px;
   font-weight: 700;
   word-break: keep-all;
 }
 
-.total-care__card-copy > p:not(.total-care__note) {
+.total-care__card-description {
   margin: 10px 0 14px;
   color: #404040;
+}
+
+.total-care__note {
+  margin: 0;
+  color: #666;
 }
 
 .total-care__details {
@@ -115,11 +116,11 @@
 
 @media (min-width: 900px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
   .total-care {
-    min-height: 100svh;
-    padding-block: 44px;
+    min-height: var(--total-care-viewport-height);
+    padding-block: clamp(24px, 4svh, 44px);
   }
 
-  .total-care__inner {
+  .total-care__inner.layout-inner {
     grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
     align-items: center;
     gap: clamp(48px, 9vw, 140px);

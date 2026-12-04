@@ -1,16 +1,13 @@
 .buyer-service {
   --buyer-label-color: #9a4900;
-
   box-sizing: border-box;
   display: grid;
-  place-items: center;
-  padding: clamp(56px, 9vw, 120px) 24px;
+  grid-template-columns: minmax(0, 1fr);
+align-items: center;
+padding-block: clamp(56px, 9vw, 120px);
+padding-inline: 0;
   color: var(--text);
   font-family: Pretendard, system-ui, sans-serif;
-}
-
-.buyer-service__inner {
-  width: min(100%, 720px);
 }
 
 .buyer-service__header {
@@ -45,7 +42,8 @@
 }
 
 .buyer-service__steps {
-  margin: clamp(28px, 5svh, 52px) 0 0;
+  width: min(100%, 720px);
+margin: clamp(28px, 5svh, 52px) auto 0;
   padding: 0;
   list-style: none;
 }
@@ -84,7 +82,7 @@
 
 @media (min-width: 768px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
   .buyer-service {
-    min-height: 100svh;
+    min-height: var(--section-viewport-height);
     padding-block: 48px;
   }
 

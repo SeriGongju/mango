@@ -43,12 +43,17 @@ body {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
+   --header-height: 144px;
+  --section-viewport-height: calc(100svh - var(--header-height));
 }
 
 .layout-inner {
   box-sizing: border-box;
   width: min(1440px, calc(100% - 48px));
   margin-inline: auto;
+}
+.site-main {
+  padding-block-start: var(--header-height);
 }
 
 @media (max-width: 767px) {

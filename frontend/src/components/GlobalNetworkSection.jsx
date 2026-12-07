@@ -28,11 +28,18 @@ const locations = [
     image: "incheon-port-branch.png",
   },
   {
+    name: "인천항 포토존",
+    label: "INCHEON PORT PHOTO ZONE",
+    description: "자체 전용 포토존 운영 및 중고차 수출업체 촬영 지원",
+    address: "인천광역시 제물포구 항동7가 1-36, 인천항 제3부두",
+    image: "Incheon-photozon.png",
+  },
+  {
     name: "송도유원지 야드",
     label: "SONGDO YARD",
     description: "전용 포토존 운영 및 송도유원지 중고차 수출업체 촬영 지원",
     address: "인천광역시 연수구 능허대로 192",
-    image: "Incheon-photozon.png",
+    image: "songdo-yard.png",
   },
   {
     name: "독일 지사",

@@ -7,7 +7,7 @@ export default function ClosingSection({
   posterSrc,
   vehiclesHref,
   captionsSrc,
-  channelLogoSrc = "/mangocar.svg",
+  channelLogoSrc = `${import.meta.env.BASE_URL}mangocar.svg`,
   channelHref = "https://www.youtube.com/@MangoCar",
 }) {
   const videoRef = useRef(null);

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger.js";
-import "./SellerServiceSection.css";
+import { StyledSellerServiceSection } from "./SellerServiceSection.styles.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -317,7 +317,7 @@ export default function SellerServiceSection({ scrollControl }) {
   }, [scrollControl]);
 
   return (
-    <section ref={sectionRef} className="seller-service">
+    <StyledSellerServiceSection ref={sectionRef} className="seller-service">
       <div className="seller-service__inner layout-inner">
         <header className="seller-service__header">
           <p className="seller-service__eyebrow">ABOUT US</p>
@@ -371,6 +371,6 @@ export default function SellerServiceSection({ scrollControl }) {
           </ol>
         </div>
       </div>
-    </section>
+    </StyledSellerServiceSection>
   );
 }

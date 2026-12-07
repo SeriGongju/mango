@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger.js";
-import "./GlobalNetworkSection.css";
+import { StyledGlobalNetworkSection } from "./GlobalNetworkSection.styles";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,7 +11,7 @@ const locations = [
     label: "MANGOCAR HEADQUARTERS",
     description: "사업 운영 및 국내외 영업 총괄",
     address: "서울특별시 영등포구 선유로 146, 이앤씨드림타워",
-    image: "korea-headquarters.jpg",
+    image: "korea-headquarters.webp",
   },
   {
     name: "컨테이너 쇼링장",
@@ -32,7 +32,7 @@ const locations = [
     label: "SONGDO YARD",
     description: "전용 포토존 운영 및 송도유원지 중고차 수출업체 촬영 지원",
     address: "인천광역시 연수구 능허대로 192",
-    image: "songdo-yard.png",
+    image: "Incheon-photozon.png",
   },
   {
     name: "독일 지사",
@@ -133,11 +133,7 @@ export default function GlobalNetworkSection() {
             { autoAlpha: 0, duration: 0.15 },
             start + 0.48,
           )
-          .to(
-            numbers[index],
-            { autoAlpha: 1, duration: 0.15 },
-            start + 0.63,
-          );
+          .to(numbers[index], { autoAlpha: 1, duration: 0.15 }, start + 0.63);
       });
 
       timeline.to({}, { duration: 0.65 });
@@ -147,7 +143,7 @@ export default function GlobalNetworkSection() {
   }, []);
 
   return (
-    <section
+    <StyledGlobalNetworkSection
       ref={sectionRef}
       className="global-network"
       aria-labelledby="global-network-title"
@@ -158,33 +154,35 @@ export default function GlobalNetworkSection() {
         </h2>
 
         <div className="global-network__scenes">
-          {locations.map(({ name, label, description, address, image }, index) => (
-            <article className="global-network__scene" key={name}>
-              <header className="global-network__scene-copy">
-                <h3>{name}</h3>
-              </header>
+          {locations.map(
+            ({ name, label, description, address, image }, index) => (
+              <article className="global-network__scene" key={name}>
+                <header className="global-network__scene-copy">
+                  <h3>{name}</h3>
+                </header>
 
-              <div className="global-network__photo">
-                <img
-                  src={`${import.meta.env.BASE_URL}global-network/${image}`}
-                  alt=""
-                  draggable={false}
-                />
-              </div>
+                <div className="global-network__photo">
+                  <img
+                    src={`${import.meta.env.BASE_URL}global-network/${image}`}
+                    alt=""
+                    draggable={false}
+                  />
+                </div>
 
-              <div className="global-network__scene-copy global-network__details">
-                <p className="global-network__label">{label}</p>
-                <h2>{description}</h2>
-                <p className="global-network__address">{address}</p>
-              </div>
+                <div className="global-network__scene-copy global-network__details">
+                  <p className="global-network__label">{label}</p>
+                  <h2>{description}</h2>
+                  <p className="global-network__address">{address}</p>
+                </div>
 
-              <span className="global-network__number" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-            </article>
-          ))}
+                <span className="global-network__number" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </article>
+            ),
+          )}
         </div>
       </div>
-    </section>
+    </StyledGlobalNetworkSection>
   );
 }

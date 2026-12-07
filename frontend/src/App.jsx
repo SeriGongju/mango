@@ -1,43 +1,45 @@
+import { createGlobalStyle } from "styled-components";
 import useSmoothScroll from "./hooks/useSmoothScroll";
 import StorySection from "./components/StorySection.jsx";
-import VideoSection from "./components/VideoSection.jsx";
 import SellerServiceSection from "./components/SellerServiceSection.jsx";
-import BuyerServiceSection from "./components/BuyerServiceSection.jsx";
 import TotalCareSection from "./components/TotalCareSection.jsx";
 import Header from "./components/Header.jsx";
 import HeroSection from "./components/HeroSection.jsx";
 import GlobalNetworkSection from "./components/GlobalNetworkSection.jsx";
 import PartnersSection from "./components/PartnersSection.jsx";
-import ClosingSection from "./components/ClosingSection";
+import ClosingSection from "./components/ClosingSection.jsx";
+import VehicleBrowseSection from "./components/VehicleBrowseSection";
+import { ColorStyles } from "./components/ColorStyles.js";
+import { scrollbarStyles } from "./components/ScrollArea";
+
+const PageScrollbar = createGlobalStyle`
+  html {
+    ${scrollbarStyles("medium")}
+  }
+`;
 
 export default function App() {
   const scrollControl = useSmoothScroll();
 
   return (
     <>
+      <ColorStyles />
+      <PageScrollbar />
       <Header />
 
       <main>
-         <HeroSection scrollControl={scrollControl} />
+        <HeroSection scrollControl={scrollControl} />
         <SellerServiceSection scrollControl={scrollControl} />
-       
-         <StorySection />
-       
-        {/* <BuyerServiceSection /> */}
+        <StorySection />
         <TotalCareSection />
-         <GlobalNetworkSection />
-         <PartnersSection />
-           {/* <VideoSection
-          src="/videos/hero.mp4"
-          leftText="한국 중고차 수출의"
-          rightText="새로운 기준,"
-          endText="망고카"
-        />  */}
+        <GlobalNetworkSection />
+        <PartnersSection />
         <ClosingSection
-  videoSrc="https://media.githubusercontent.com/media/SeriGongju/mango/main/frontend/public/videos/mangocar-intro.mp4"
-  posterSrc={`${import.meta.env.BASE_URL}videos/mangocar-intro.png`}
-  vehiclesHref="/vehicles"
-/>
+          videoSrc="https://media.githubusercontent.com/media/SeriGongju/mango/main/frontend/public/videos/mangocar-intro.mp4"
+          posterSrc={`${import.meta.env.BASE_URL}videos/mangocar-intro.png`}
+          vehiclesHref="/vehicles"
+        />
+        <VehicleBrowseSection vehiclesHref="https://stage.mangoworldcar.com/ko/car-normal-search-list" />
       </main>
     </>
   );

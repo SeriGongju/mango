@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import "./Header.css";
+import { StyledHeader } from "./Header.styles";
 
 const logoUrl =
   "https://file.mangoworldcar.com/Static/assets/images/webp/IMG_LOGO.webp?class=xsThumbnail";
@@ -100,8 +100,8 @@ export default function SiteHeader({
 
   return (
     <>
-      <header className="site-header">
-        <div className="site-header__inner site-header__top" layout-inner>
+      <StyledHeader className="site-header">
+        <div className="site-header__inner site-header__top">
           <a href="/ko" className="site-header__logo">
             <img src={logoUrl} alt="MangoCar 홈" width="145" height="28" />
           </a>
@@ -144,96 +144,94 @@ export default function SiteHeader({
             <a href="/ko/sign-in">로그인</a>
           </div>
         </div>
-         <nav className="site-header__navigation" aria-label="주 메뉴">
-        <div className="site-header__inner site-header__nav-row">
-          <details className="site-header__menu">
-            <summary className="site-header__menu-toggle">
-              메뉴 <Chevron />
-            </summary>
+        <nav className="site-header__navigation" aria-label="주 메뉴">
+          <div className="site-header__inner site-header__nav-row">
+            <details className="site-header__menu">
+              <summary className="site-header__menu-toggle">
+                메뉴 <Chevron />
+              </summary>
 
-            <ul className="site-header__links">
-              <li>
-                <a href="/ko/car-normal-search-list">차량검색</a>
-              </li>
-              <li>
-                <a href="/ko/sell-car">내차 팔기</a>
-              </li>
-              <li>
-                <a href="/ko/encar-showroom">엔카 제휴관</a>
-              </li>
-              <li>
-                <details>
-                  <summary>
-                    망고카 소개 <Chevron />
-                  </summary>
-                  <ul className="site-header__dropdown">
-                    <li>
-                      <a href="/ko/service-info">회사소개</a>
-                    </li>
-                    <li>
-                      <a href="/ko/team-mangocar">직원소개</a>
-                    </li>
-                    <li>
-                      <details>
-                        <summary>
-                          서비스 소개 <Chevron />
-                        </summary>
-                        <ul className="site-header__sub-links">
-                          <li>
-                            <a href="/ko/mango-package">망고패키지</a>
-                          </li>
-                          <li>
-                            <a href="/ko/mit-info">MIT</a>
-                          </li>
-                        </ul>
-                      </details>
-                    </li>
-                  </ul>
-                </details>
-              </li>
-              <li>
-                <details>
-                  <summary>
-                    커뮤니티 <Chevron />
-                  </summary>
-                  <ul className="site-header__dropdown">
-                    <li>
-                      <a href="/ko/magazine">망고카 매거진</a>
-                    </li>
-                    <li>
-                      <a href="/ko/faq">FAQ</a>
-                    </li>
-                  </ul>
-                </details>
-              </li>
-              <li>
-                <a href="/ko/sales-history">Sales history</a>
-              </li>
-            </ul>
-          </details>
+              <ul className="site-header__links">
+                <li>
+                  <a href="/ko/car-normal-search-list">차량검색</a>
+                </li>
+                <li>
+                  <a href="/ko/sell-car">내차 팔기</a>
+                </li>
+                <li>
+                  <a href="/ko/encar-showroom">엔카 제휴관</a>
+                </li>
+                <li>
+                  <details>
+                    <summary>
+                      망고카 소개 <Chevron />
+                    </summary>
+                    <ul className="site-header__dropdown">
+                      <li>
+                        <a href="/ko/service-info">회사소개</a>
+                      </li>
+                      <li>
+                        <a href="/ko/team-mangocar">직원소개</a>
+                      </li>
+                      <li>
+                        <details>
+                          <summary>
+                            서비스 소개 <Chevron />
+                          </summary>
+                          <ul className="site-header__sub-links">
+                            <li>
+                              <a href="/ko/mango-package">망고패키지</a>
+                            </li>
+                            <li>
+                              <a href="/ko/mit-info">MIT</a>
+                            </li>
+                          </ul>
+                        </details>
+                      </li>
+                    </ul>
+                  </details>
+                </li>
+                <li>
+                  <details>
+                    <summary>
+                      커뮤니티 <Chevron />
+                    </summary>
+                    <ul className="site-header__dropdown">
+                      <li>
+                        <a href="/ko/magazine">망고카 매거진</a>
+                      </li>
+                      <li>
+                        <a href="/ko/faq">FAQ</a>
+                      </li>
+                    </ul>
+                  </details>
+                </li>
+                <li>
+                  <a href="/ko/sales-history">Sales history</a>
+                </li>
+              </ul>
+            </details>
 
-          {onOpenShipping ? (
-            <button
-              type="button"
-              className="site-header__shipment"
-              onClick={onOpenShipping}
-            >
-              {shipmentLabel}
-            </button>
-          ) : shipmentHref ? (
-            <a className="site-header__shipment" href={shipmentHref}>
-              {shipmentLabel}
-            </a>
-          ) : (
-            <button type="button" className="site-header__shipment" disabled>
-              {shipmentLabel}
-            </button>
-          )}
-        </div>
-      </nav>
-      </header>
-
-     
+            {onOpenShipping ? (
+              <button
+                type="button"
+                className="site-header__shipment"
+                onClick={onOpenShipping}
+              >
+                {shipmentLabel}
+              </button>
+            ) : shipmentHref ? (
+              <a className="site-header__shipment" href={shipmentHref}>
+                {shipmentLabel}
+              </a>
+            ) : (
+              <button type="button" className="site-header__shipment" disabled>
+                {shipmentLabel}
+              </button>
+            )}
+          </div>
+        </nav>
+      </StyledHeader>
     </>
   );
 }

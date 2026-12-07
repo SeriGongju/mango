@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger.js";
-import "./HeroSection.css";
+import { StyledHeroSection } from "./HeroSection.styles";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -512,7 +512,7 @@ export default function HeroSection({ scrollControl }) {
   }, [scrollControl]);
 
   return (
-    <section
+    <StyledHeroSection
       ref={heroRef}
       className="mango-hero"
       aria-labelledby="mango-hero-title"
@@ -564,6 +564,6 @@ export default function HeroSection({ scrollControl }) {
           SCROLL DOWN <span />
         </div>
       </div>
-    </section>
+    </StyledHeroSection>
   );
 }

@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger.js";
-import "./TotalCareSection.css";
+import { StyledTotalCareSection } from "./TotalCareSection.styles.js";
+import { Button } from "./Button.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,7 +20,8 @@ const services = [
     title: "자체 진단 시스템 MIT, 투명한 차량 정보",
     description:
       "전문 인력과 자체 진단 기술을 통해 차량의 현재 상태를 확인할 수 있습니다.",
-    detailsLabel: "자세히 보기 →",
+    detailsLabel: "자세히 보기",
+    detailsHref: "/ko/mit-info",
     image: "MIT.jpg",
   },
   {
@@ -32,7 +34,7 @@ const services = [
     title: "차별화된 해운·물류 인프라, 안정적인 글로벌 운송",
     description:
       "Ro-Ro 및 컨테이너 운송과 차량 보관·선적 관리 인프라를 기반으로 전 세계 다양한 국가로 안정적인 차량 운송을 지원합니다.",
-    image: "storage.jpg",
+    image: "storage.png",
   },
 ];
 
@@ -110,7 +112,7 @@ export default function TotalCareSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="total-care">
+    <StyledTotalCareSection ref={sectionRef} className="total-care">
       <div className="total-care__inner layout-inner">
         <header className="total-care__copy">
           <p className="total-care__label">WHY MANGOCAR</p>
@@ -122,27 +124,43 @@ export default function TotalCareSection() {
         </header>
 
         <div className="total-care__cards">
-          {services.map(({ title, description, note, detailsLabel, image }) => (
-            <article className="total-care__card" key={title}>
-              <img
-                src={`${import.meta.env.BASE_URL}total-care/${image}`}
-                alt=""
-              />
+          {services.map(
+            ({
+              title,
+              description,
+              note,
+              detailsLabel,
+              detailsHref,
+              image,
+            }) => (
+              <article className="total-care__card" key={title}>
+                <img
+                  src={`${import.meta.env.BASE_URL}total-care/${image}`}
+                  alt=""
+                />
 
-              <div className="total-care__card-copy">
-                <h3>{title}</h3>
-                <p className="total-care__card-description">{description}</p>
-                {note && <p className="total-care__note">{note}</p>}
-                {detailsLabel && (
-                  <p className="total-care__note total-care__details">
-                    {detailsLabel}
-                  </p>
-                )}
-              </div>
-            </article>
-          ))}
+                <div className="total-care__card-copy">
+                  <h3>{title}</h3>
+                  <p className="total-care__card-description">{description}</p>
+                  {note && <p className="total-care__note">{note}</p>}
+                  {detailsLabel && detailsHref && (
+                    <Button
+                      className="total-care__details"
+                      variant="text"
+                      tone="secondary"
+                      size="medium"
+                      href={detailsHref}
+                      showTrailingIcon
+                    >
+                      {detailsLabel}
+                    </Button>
+                  )}
+                </div>
+              </article>
+            ),
+          )}
         </div>
       </div>
-    </section>
+    </StyledTotalCareSection>
   );
 }

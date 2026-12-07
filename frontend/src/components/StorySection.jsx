@@ -5,7 +5,7 @@ import dustMask from "../assets/story/dust-mask.svg";
 import infrastructureIcon from "../assets/story/icons/infrastructure.svg";
 import paymentIcon from "../assets/story/icons/payment.svg";
 import vehicleStockIcon from "../assets/story/icons/vehicle-stock.svg";
-import "./StorySection.css";
+import { StyledStorySection } from "./StorySection.styles.js";
 
 const MANGO_SOURCES = [
   {
@@ -471,7 +471,9 @@ function useCardAnimation(sectionRef, effect, sources) {
         : Math.max(list.offsetHeight, webHeight) + padding;
       const headerHeight = Math.max(
         0,
-        parseFloat(getComputedStyle(section).getPropertyValue("--story-header-height")) || 0,
+        parseFloat(
+          getComputedStyle(section).getPropertyValue("--story-header-height"),
+        ) || 0,
       );
       const availableHeight = Math.max(1, window.innerHeight - headerHeight);
       const stageHeight = Math.max(availableHeight, Math.ceil(requiredHeight));
@@ -769,7 +771,9 @@ const SHARDS = createShards();
 
 function SourceCardView({ item, fragment = false, contact = false }) {
   const Heading = fragment ? "p" : "h3";
-  const highlightIndex = item.highlight ? item.title.indexOf(item.highlight) : -1;
+  const highlightIndex = item.highlight
+    ? item.title.indexOf(item.highlight)
+    : -1;
   return (
     <article
       className={`mango-cards__card${fragment ? " mango-cards__shard-copy" : ""}`}
@@ -782,7 +786,9 @@ function SourceCardView({ item, fragment = false, contact = false }) {
           ) : (
             <>
               {item.title.slice(0, highlightIndex)}
-              <span style={{ color: "#c62828" }}>{item.highlight}</span>
+              <span style={{ color: "var(--color-secondary)" }}>
+                {item.highlight}
+              </span>
               {item.title.slice(highlightIndex + item.highlight.length)}
             </>
           )}
@@ -825,9 +831,13 @@ const DUST = Array.from({ length: 480 }, (_, index) => {
     "--dust-x": `${90 + noise(index + 500) * 240}px`,
     "--dust-y": `${-40 - noise(index + 600) * 180}px`,
     "--dust-rotation": `${noise(index + 700) * 240}deg`,
-    "--dust-color": ["#2c323a", "#4b535f", "#bdc3cc", "#ffc16b", "#ff9400"][
-      index % 5
-    ],
+    "--dust-color": [
+      "var(--color-secondary)",
+      "var(--color-text-secondary)",
+      "var(--color-text-tertiary)",
+      "var(--color-primary-100)",
+      "var(--color-primary)",
+    ][index % 5],
     "--dust-emission": dustThreshold(x / 100, y / 100),
   };
 });
@@ -843,7 +853,7 @@ function MangoCardInteraction({
   useCardAnimation(sectionRef, effect, sources);
 
   return (
-    <section
+    <StyledStorySection
       className={`mango-cards ${className}`.trim()}
       id={id}
       ref={sectionRef}
@@ -973,12 +983,8 @@ function MangoCardInteraction({
             </div>
           </div>
         </div>
-        {/* <div className="mango-cards__scroll-hint" aria-hidden="true">
-          <span className="mango-cards__scroll-line" />
-          <span>아래로 스크롤해 보세요</span>
-        </div> */}
       </div>
-    </section>
+    </StyledStorySection>
   );
 }
 

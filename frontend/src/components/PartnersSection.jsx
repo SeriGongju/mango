@@ -1,4 +1,4 @@
-import "./PartnersSection.css";
+import { StyledPartnersSection } from "./PartnersSection.styles.js";
 
 const rows = [
   [
@@ -34,7 +34,10 @@ const partnersPath = `${import.meta.env.BASE_URL}partners/`;
 
 export default function PartnersSection() {
   return (
-    <section className="partners" aria-label="망고카 공식 제휴 및 협력사">
+    <StyledPartnersSection
+      className="partners"
+      aria-label="망고카 공식 제휴 및 협력사"
+    >
       <div className="partners__inner layout-inner" />
 
       <div className="partners__marquee">
@@ -65,6 +68,6 @@ export default function PartnersSection() {
           </div>
         ))}
       </div>
-    </section>
+    </StyledPartnersSection>
   );
 }

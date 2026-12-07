@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger.js";
-import "./VideoSection.css";
+import { StyledVideoSection } from "./VideoSection";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -122,7 +122,7 @@ export default function VideoSection({
   }, [src, leftText, rightText, endText]);
 
   return (
-    <section ref={sectionRef} className="video-section">
+    <StyledVideoSection ref={sectionRef} className="video-section">
       <div ref={copyRef} className="video-section__copy layout-inner">
         <p className="video-section__label">MANGOCAR 소개</p>
 
@@ -154,6 +154,6 @@ export default function VideoSection({
           aria-label="망고카 차량 수출 소개 영상"
         />
       </div>
-    </section>
+    </StyledVideoSection>
   );
 }

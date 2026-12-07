@@ -357,7 +357,7 @@ export default function SellerServiceSection({ scrollControl }) {
             <p className="seller-service__eyebrow">GLOBAL REACH</p>
             <h3>한국 중고차가 닿은 세계의 시장</h3>
             <p>
-              수출 국가와 누적 판매 실적을 통해 망고카가 해외 시장에서 쌓아 온
+              수출 국가와 누적 판매 실적을 통해 망고카가 해외 시장에서 쌓아 온<br/>
               성과를 확인해 보세요.
             </p>
           </div>

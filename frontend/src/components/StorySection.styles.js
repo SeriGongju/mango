@@ -210,7 +210,7 @@ export const StyledStorySection = styled.section`
   .mango-cards__web__copy {
     position: relative;
     z-index: 2;
-    padding: 76px 40px 0 60px;
+    padding: 52px 40px;
   }
 
   .mango-cards__web__title {

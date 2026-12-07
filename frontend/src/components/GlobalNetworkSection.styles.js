@@ -31,7 +31,7 @@ export const StyledGlobalNetworkSection = styled.section`
 
   .global-network__scenes {
     display: grid;
-    gap: 44px;
+    gap: 40px;
   }
 
   .global-network__scene {
@@ -130,7 +130,7 @@ export const StyledGlobalNetworkSection = styled.section`
       grid-area: 1 / 1;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
       align-items: center;
-      gap: clamp(20px, 3.4vw, 56px);
+      gap: clamp(20px, 3.4vw, 40px);
     }
 
     .global-network__photo {

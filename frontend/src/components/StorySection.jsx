@@ -362,7 +362,6 @@ const RISE_END = 0.78;
 const ENTRY_SCROLL_MULTIPLIER = 4;
 const STORY_SCROLL_SCALE = 1 + RISE_START * (ENTRY_SCROLL_MULTIPLIER - 1);
 
-// Give the falling cards more scroll distance while preserving collision speed.
 function stretchEntrance(progress) {
   return (
     (progress +

@@ -88,7 +88,17 @@ export default function SellerServiceSection({ scrollControl }) {
           opacity: 1,
           y: 0,
         });
+        const firstStep = stepElements[0];
 
+        gsap.set(firstStep, { autoAlpha: 0, y: 12 });
+
+        const firstStepReveal = gsap.to(firstStep, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 1,
+          ease: "sine.inOut",
+          paused: true,
+        });
         const timeline = gsap.timeline({ paused: true });
         timeline.addLabel("step-0", 0);
 
@@ -174,6 +184,7 @@ export default function SellerServiceSection({ scrollControl }) {
           end: () => `+=${stepDistance() * stepElements.length}`,
           pin: true,
           onEnter: () => {
+            firstStepReveal.play();
             lastWheelTime = performance.now();
             gestureHandled = true;
           },
@@ -182,6 +193,9 @@ export default function SellerServiceSection({ scrollControl }) {
             gestureHandled = true;
           },
           onUpdate: (self) => {
+            if (trigger.scroll() >= trigger.start) {
+              firstStepReveal.progress(1).pause();
+            }
             if (!moving) {
               showStep(
                 gsap.utils.clamp(

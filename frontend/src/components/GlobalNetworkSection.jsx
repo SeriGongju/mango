@@ -35,8 +35,8 @@ const locations = [
     image: "Incheon-photozon.png",
   },
   {
-    name: "송도유원지 야드",
-    label: "SONGDO YARD",
+    name: "송도유원지 포토존",
+    label: "SONGDO PHOTO ZONE",
     description: "전용 포토존 운영 및 송도유원지 중고차 수출업체 촬영 지원",
     address: "인천광역시 연수구 능허대로 192",
     image: "songdo-yard.png",

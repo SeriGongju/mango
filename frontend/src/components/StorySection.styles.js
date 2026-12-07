@@ -69,7 +69,7 @@ export const StyledStorySection = styled.section`
   }
 
   .mango-cards__title__line--accent {
-    color: var(--mango-accent);
+    color: var(--color-primary);
   }
 
   .mango-cards__desc {

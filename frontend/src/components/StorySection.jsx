@@ -786,7 +786,7 @@ function SourceCardView({ item, fragment = false, contact = false }) {
           ) : (
             <>
               {item.title.slice(0, highlightIndex)}
-              <span style={{ color: "var(--color-secondary)" }}>
+              <span style={{ color: "var(--color-error)" }}>
                 {item.highlight}
               </span>
               {item.title.slice(highlightIndex + item.highlight.length)}
@@ -960,7 +960,7 @@ function MangoCardInteraction({
                         T/T, L/C, CREDIT 등 다양한 결제 방식과 MANGO PAY를 통한
                         선적 확인 후 결제 지원
                       </p>
-                      <h3>유연한 결제 조건 </h3>
+                      <h3>풍부한 차량 매물 </h3>
                       <p className="mango-cards__web__desc">
                         자체 보유 재고와 국내 주요 중고차 플랫폼 및 경매장
                         네트워크를 기반으로 다양한 차량 구매 선택지 제공

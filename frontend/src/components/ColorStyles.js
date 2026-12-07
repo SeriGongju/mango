@@ -24,5 +24,9 @@ export const ColorStyles = createGlobalStyle`
     --color-gray-50: #FAFAFA;
     --color-gray-100: #F5F5F5;
     --color-gray-200: #EDEDED;
+
+     /*status*/
+    --color-error: #DE3412;
   }
+   
 `;

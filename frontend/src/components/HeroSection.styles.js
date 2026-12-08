@@ -128,7 +128,7 @@ export const StyledHeroSection = styled.section`
     }
   }
 
-  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) {
     & {
       height: calc(var(--hero-screen-height) + var(--hero-scroll-distance));
     }
@@ -216,6 +216,57 @@ export const StyledHeroSection = styled.section`
       border-bottom: 2px solid currentColor;
       transform: rotate(45deg);
       animation: ${scrollArrowBounce} 1.2s ease-in-out infinite;
+    }
+  }
+  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+    & {
+      --hero-content-width: calc(100% - 32px);
+      --hero-screen-height: calc(100svh - var(--hero-header-height));
+      --hero-scroll-distance: clamp(160px, 28svh, 240px);
+    }
+
+    .mango-hero__stage {
+      position: sticky;
+      grid-template-rows: auto auto;
+      grid-template-areas:
+        "intro"
+        "car";
+      align-content: center;
+      row-gap: 24px;
+      padding-block: 24px 64px;
+      padding-inline: 16px;
+    }
+
+    .mango-hero__intro {
+      gap: 12px;
+    }
+
+    .mango-hero__car {
+      justify-self: center;
+      width: min(100%, 440px, 44svh);
+    }
+
+    .mango-hero__words {
+      position: static;
+      grid-area: car;
+      align-self: center;
+      justify-self: center;
+      justify-content: center;
+      width: 100%;
+      margin: 0;
+      transform: none;
+      text-align: center;
+      font-size: clamp(24px, 7vw, 44px);
+      font-size: round(nearest, clamp(24px, 7vw, 44px), 4px);
+    }
+
+    .mango-hero__words span {
+      max-width: 14ch;
+    }
+
+    .mango-hero__guide {
+      bottom: 16px;
+      gap: 8px;
     }
   }
 `;

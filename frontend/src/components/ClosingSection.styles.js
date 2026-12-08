@@ -97,11 +97,11 @@ export const StyledClosingSection = styled.section`
 
   .closing__copy h3 {
     margin: 0;
-    font-size: round(clamp(24px, 2.6vw, 32px), 4px);
+    font-size: round(clamp(20px, 2.6vw, 32px), 4px);
   }
 
   .closing__copy p {
-    font-size: round(clamp(12px, 2.6vw, 16px), 4px);
+    font-size: round(clamp(14px, 2.6vw, 16px), 4px);
   }
 
   .closing__media {

@@ -35,6 +35,107 @@ export default function SellerServiceSection({ scrollControl }) {
     const section = sectionRef.current;
     const control = scrollControl?.current;
     const media = gsap.matchMedia();
+    media.add(
+      "(width < 900px) and (prefers-reduced-motion: no-preference)",
+      () => {
+        const header = section.querySelector(".seller-service__header");
+        const copy = section.querySelector(".seller-service__copy");
+        const highlight = header.querySelector(".seller-service__highlight");
+        const cards = Array.from(
+          section.querySelectorAll(".seller-service__step"),
+        );
+        const line = section.querySelector(".seller-service__line-fill");
+
+        section.classList.add("seller-service--touch-motion");
+
+        const timeline = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: section,
+            start: "top 88%",
+            end: "bottom 72%",
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        function rise(element, duration = 0.45) {
+          timeline.from(element, {
+            autoAlpha: 0,
+            y: 24,
+            duration,
+            immediateRender: true,
+          });
+        }
+
+        function typeCharacters(characters) {
+          timeline.from(characters, {
+            autoAlpha: 0,
+            y: 8,
+            duration: 0.12,
+            stagger: 0.045,
+            immediateRender: true,
+          });
+        }
+
+        rise(header.querySelector(".seller-service__eyebrow"), 0.3);
+        rise(header.querySelector("h2"), 0.65);
+
+        timeline.from(highlight, {
+          scaleX: 0,
+          duration: 0.55,
+          immediateRender: true,
+        });
+
+        rise(header.querySelector("h2 + p"));
+        rise(copy.querySelector(".seller-service__eyebrow"), 0.3);
+        rise(copy.querySelector("h3"));
+        rise(copy.querySelector("h3 + p"));
+
+        gsap.set(line, { scaleY: 0 });
+
+        cards.forEach((card, index) => {
+          const label = card.querySelector(".seller-service__step-label");
+          const value = label.firstElementChild;
+          const subtext = label.querySelector(".seller-service__step-subtext");
+
+          timeline.addLabel(`mobile-step-${index}`);
+
+          if (index > 0) {
+            timeline.to(
+              line,
+              {
+                scaleY: index / (cards.length - 1),
+                duration: 0.28,
+              },
+              `mobile-step-${index}`,
+            );
+
+            timeline.to(
+              cards[index - 1],
+              { "--step-focus": 0, duration: 0.28 },
+              `mobile-step-${index}`,
+            );
+          }
+
+          timeline.to(
+            card,
+            { "--step-active": 1, "--step-focus": 1, duration: 0.28 },
+            `mobile-step-${index}`,
+          );
+
+          typeCharacters(value.querySelectorAll(".seller-service__char"));
+
+          if (subtext) {
+            typeCharacters(subtext.querySelectorAll(".seller-service__char"));
+          }
+        });
+
+        return () => {
+          section.classList.remove("seller-service--touch-motion");
+        };
+      },
+    );
 
     media.add(
       "(min-width: 900px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)",
@@ -357,7 +458,8 @@ export default function SellerServiceSection({ scrollControl }) {
             <p className="seller-service__eyebrow">GLOBAL REACH</p>
             <h3>한국 중고차가 닿은 세계의 시장</h3>
             <p>
-              수출 국가와 누적 판매 실적을 통해 망고카가 해외 시장에서 쌓아 온<br/>
+              수출 국가와 누적 판매 실적을 통해 망고카가 해외 시장에서 쌓아 온
+              <br />
               성과를 확인해 보세요.
             </p>
           </div>

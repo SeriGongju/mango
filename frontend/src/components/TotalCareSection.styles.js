@@ -33,14 +33,14 @@ export const StyledTotalCareSection = styled.section`
     margin: 0 0 12px;
     color: var(--color-primary);
     font-weight: 750;
+    font-size: 12px;
   }
 
   .total-care__copy h2 {
     max-width: 12em;
     margin: 0;
     color: inherit;
-    font-size: 32px;
-    font-size: round(nearest, clamp(32px, 4.6vw, 52px), 4px);
+    font-size: round(clamp(24px, 3.3vw, 52px), 4px);
     line-height: 1.14;
     letter-spacing: -0.055em;
     word-break: keep-all;
@@ -49,7 +49,7 @@ export const StyledTotalCareSection = styled.section`
   .total-care__description,
   .total-care__note,
   .total-care__card-description {
-    font-size: 16px;
+    font-size: round(clamp(16px, 2.6vw, 20px), 4px);
     line-height: 1.55;
     word-break: keep-all;
   }
@@ -107,7 +107,7 @@ export const StyledTotalCareSection = styled.section`
   .total-care__card-description {
     margin: 12px 0px 60px 0px;
     color: var(--color-text-secondary);
-    font-size: round(clamp(12px, 2.6vw, 16px), 4px);
+    font-size: round(clamp(14px, 2.6vw, 16px), 4px);
   }
 
   .total-care__note {
@@ -123,6 +123,10 @@ export const StyledTotalCareSection = styled.section`
   @media (max-width: 767px) {
     .total-care__inner.layout-inner {
       width: calc(100% - 32px);
+      gap: 0;
+    }
+    .total-care__card-description {
+      margin-bottom: 0;
     }
   }
 

@@ -56,8 +56,7 @@ export const StyledStorySection = styled.section`
 
   .mango-cards__title {
     margin: 0;
-    font-size: 32px;
-    font-size: round(nearest, clamp(32px, 3.3vw, 52px), 4px);
+    font-size: round(nearest, clamp(24px, 3.3vw, 52px), 4px);
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -0.025em;
@@ -74,7 +73,7 @@ export const StyledStorySection = styled.section`
 
   .mango-cards__desc {
     margin: 16px 0 0;
-    font-size: round(nearest, clamp(16px, 2.6vw, 20px), 4px);
+    font-size: round(nearest, clamp(14px, 2.6vw, 20px), 4px);
     line-height: 1.4;
     letter-spacing: -0.025em;
     color: var(--color-text-secondary);
@@ -155,7 +154,7 @@ export const StyledStorySection = styled.section`
 
   .mango-cards__card__name {
     margin: 12px 0 0;
-    font-size: 24px;
+    font-size: round(nearest, clamp(20px, 3.3vw, 24px), 4px);
     font-weight: 800;
     line-height: 1.2;
   }
@@ -173,7 +172,7 @@ export const StyledStorySection = styled.section`
 
   .mango-cards__card__desc {
     margin: 16px 0 0;
-    font-size: 16px;
+    font-size: clamp(14px, 3.3vw, 16px);
     line-height: 22px;
     color: var(--color-text-secondary);
     word-break: keep-all;
@@ -215,18 +214,10 @@ export const StyledStorySection = styled.section`
 
   .mango-cards__web__title {
     margin: 0 0 20px;
-    font-size: 40px;
+    font-size: clamp(24px, 3.3vw, 40px);
     font-weight: 900;
     line-height: 1.3;
     letter-spacing: -0.025em;
-  }
-
-  .mango-cards__web__desc {
-    margin: 20px 0 0;
-    font-size: 16px;
-    line-height: 1.4;
-    letter-spacing: -0.025em;
-    color: var(--color-text-color-gray-100);
   }
 
   .mango-cards__web__mark {
@@ -464,19 +455,15 @@ export const StyledStorySection = styled.section`
     .mango-cards__panel {
       margin-inline: 36px;
     }
-
-    .mango-cards__title {
-      font-size: 36px;
-    }
-
-    .mango-cards__desc {
-      font-size: 16px;
-    }
   }
 
   @media (max-width: 767px) {
     .mango-cards__inner {
       width: calc(100% - 32px);
+    }
+
+    .mango-cards__web__logo {
+      opacity: 0.3;
     }
   }
 
@@ -494,18 +481,6 @@ export const StyledStorySection = styled.section`
       width: 100%;
       max-width: 420px;
       margin-inline: auto;
-    }
-
-    .mango-cards__title {
-      font-size: 28px;
-      font-size: round(nearest, clamp(28px, 7.2vw, 36px), 4px);
-      font-weight: 750;
-    }
-
-    .mango-cards__desc {
-      margin-top: 16px;
-      font-size: 14px;
-      line-height: 1.45;
     }
 
     .mango-cards__panel {
@@ -538,25 +513,10 @@ export const StyledStorySection = styled.section`
       padding: 0 64px 12px 0;
     }
 
-    .mango-cards__card__en {
-      font-size: 12px;
-    }
-
-    .mango-cards__card__name {
-      font-size: 20px;
-      margin-top: 8px;
-    }
-
     .mango-cards__card__icon {
       top: -13px;
       width: 57px;
       height: 75px;
-    }
-
-    .mango-cards__card__desc {
-      margin-top: 12px;
-      font-size: 14px;
-      line-height: 1.5;
     }
 
     .mango-cards__web-anchor {
@@ -571,15 +531,6 @@ export const StyledStorySection = styled.section`
 
     .mango-cards__web__copy {
       padding: 48px 28px 0;
-    }
-
-    .mango-cards__web__title {
-      font-size: 32px;
-    }
-
-    .mango-cards__web__desc {
-      margin-top: 12px;
-      font-size: 14px;
     }
 
     .mango-cards__web__visual-wr {
@@ -908,10 +859,12 @@ export const StyledStorySection = styled.section`
   }
 
   .mango-cards__web__copy > h3 {
+    font-size: clamp(16px, 3.3vw, 20px);
     margin-bottom: 0;
   }
 
   .mango-cards__web__copy > h3 + .mango-cards__web__desc {
+    font-size: clamp(14px, 3.3vw, 16px);
     margin-top: 12px;
   }
 `;

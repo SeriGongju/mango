@@ -5,8 +5,7 @@ import { StyledHeroSection } from "./HeroSection.styles";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const desktopMotion =
-  "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
+const heroMotion = "(prefers-reduced-motion: no-preference)";
 
 export default function HeroSection({ scrollControl }) {
   const heroRef = useRef(null);
@@ -54,7 +53,7 @@ export default function HeroSection({ scrollControl }) {
     const media = gsap.matchMedia();
     const control = scrollControl?.current;
 
-    media.add(desktopMotion, () => {
+    media.add(heroMotion, () => {
       const hero = heroRef.current;
       const stage = stageRef.current;
       const car = carRef.current;
@@ -73,6 +72,7 @@ export default function HeroSection({ scrollControl }) {
       let stoppedScroll;
       let resumeScroll = false;
       let rootStyles = [];
+      let touchStartX = 0;
       let touchStartY = 0;
       let nativeScrollRequested = false;
       let trigger;
@@ -148,7 +148,12 @@ export default function HeroSection({ scrollControl }) {
         } = geometry;
 
         if (motion.pass < 1) {
-          const peekWidth = gsap.utils.clamp(120, 250, carWidth * 0.36);
+          const minPeekWidth = Math.min(120, stageWidth * 0.16);
+          const peekWidth = gsap.utils.clamp(
+            minPeekWidth,
+            250,
+            carWidth * 0.36,
+          );
           const startFront = stageWidth - peekWidth;
           const travel = startFront + carWidth;
           const carFront = startFront + motion.pullback - travel * motion.pass;
@@ -203,7 +208,6 @@ export default function HeroSection({ scrollControl }) {
         .to(motion, { pass: 1, duration: 1.6, ease: "sine.inOut" }, 0.28)
         .to(motion, { return: 1, duration: 0.95, ease: "power2.out" }, 1.98);
 
-      // Load the suspension, release into the drive, then settle under braking.
       timeline
         .to(
           body,
@@ -389,7 +393,6 @@ export default function HeroSection({ scrollControl }) {
         },
       });
 
-      // A restored position below the hero should not restart its entrance.
       if (window.scrollY > trigger.end) timeline.progress(1).pause();
       initialized = true;
 
@@ -456,22 +459,26 @@ export default function HeroSection({ scrollControl }) {
       }
 
       function onTouchStart(event) {
-        touchStartY = event.touches[0]?.clientY ?? 0;
+        const touch = event.touches[0];
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
       }
-
       function onPointerDown() {
         if (canStartDrive()) nativeScrollRequested = true;
       }
-
       function onTouchMove(event) {
         if (event.touches.length !== 1) return;
-        const delta = touchStartY - event.touches[0].clientY;
-        if (locked || (delta > 12 && canStartDrive())) {
-          event.preventDefault();
-          if (!locked) startDrive();
-        }
-      }
 
+        const touch = event.touches[0];
+        const deltaX = touchStartX - touch.clientX;
+        const deltaY = touchStartY - touch.clientY;
+        const isForwardSwipe = deltaY > 12 && deltaY > Math.abs(deltaX);
+
+        if (!locked && (!isForwardSwipe || !canStartDrive())) return;
+
+        if (event.cancelable) event.preventDefault();
+        if (!locked) startDrive();
+      }
       function holdPosition() {
         if (locked && Math.abs(window.scrollY - heldScroll) > 1)
           window.scrollTo(0, heldScroll);

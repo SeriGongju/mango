@@ -39,7 +39,24 @@ export const StyledSellerServiceSection = styled.section`
       transparent
     );
   }
+  &.seller-service--stepped .seller-service__char,
+  &.seller-service--touch-motion .seller-service__char {
+    display: inline-block;
+  }
 
+  &.seller-service--stepped .seller-service__step,
+  &.seller-service--touch-motion .seller-service__step {
+    background-color: color-mix(
+      in srgb,
+      var(--color-primary)
+        calc((var(--step-active) * 0.07 + var(--step-focus, 0) * 0.08) * 100%),
+      transparent
+    );
+  }
+  &.seller-service--touch-motion .seller-service__step {
+    --step-active: 0;
+    --step-focus: 0;
+  }
   .seller-service__inner.layout-inner {
     width: min(1440px, calc(100% - 48px));
     margin-inline: auto;
@@ -67,7 +84,7 @@ export const StyledSellerServiceSection = styled.section`
   }
 
   .seller-service__header h2 {
-    font-size: round(clamp(32px, 3.3vw, 52px), 4px);
+    font-size: round(clamp(24px, 3.3vw, 52px), 4px);
   }
 
   .seller-service__emphasis {
@@ -93,7 +110,7 @@ export const StyledSellerServiceSection = styled.section`
   }
 
   .seller-service__copy h3 {
-    font-size: round(clamp(24px, 2.6vw, 32px), 4px);
+    font-size: round(clamp(20px, 2.6vw, 32px), 4px);
   }
 
   .seller-service__header h2 + p,
@@ -106,7 +123,7 @@ export const StyledSellerServiceSection = styled.section`
 
   .seller-service__copy p:last-child {
     max-width: 46ch;
-    font-size: round(clamp(12px, 2.6vw, 16px), 4px);
+    font-size: round(clamp(14px, 2.6vw, 16px), 4px);
   }
 
   .seller-service__steps {
@@ -199,20 +216,35 @@ export const StyledSellerServiceSection = styled.section`
     clip-path: inset(50%);
     white-space: nowrap;
   }
+  @media (width < 768px) {
+    &,
+    &.seller-service--stepped {
+      min-height: auto;
+      padding-block: 40px;
+    }
 
-  @media (max-width: 767px) {
     .seller-service__inner.layout-inner {
       width: calc(100% - 32px);
     }
-  }
 
-  @media (max-width: 700px) {
-    & {
-      min-height: auto;
+    .seller-service__header {
+      margin-bottom: 32px;
     }
 
     .seller-service__content {
       grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .seller-service__eyebrow {
+      font-size: 12px;
+    }
+
+    .seller-service__step-label {
+      flex-wrap: wrap;
+      column-gap: 12px;
+      row-gap: 4px;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
   }
 `;

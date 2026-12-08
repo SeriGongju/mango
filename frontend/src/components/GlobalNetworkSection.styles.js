@@ -44,7 +44,7 @@ export const StyledGlobalNetworkSection = styled.section`
     margin: 0;
     color: inherit;
     font-size: 28px;
-    font-size: round(clamp(32px, 3.3vw, 52px), 4px);
+    font-size: round(clamp(20px, 3.3vw, 52px), 4px);
     line-height: 1.13;
     letter-spacing: -0.055em;
     word-break: keep-all;
@@ -85,7 +85,7 @@ export const StyledGlobalNetworkSection = styled.section`
   .global-network__details .global-network__address {
     margin-top: 16px;
     color: var(--color-text-secondary);
-    font-size: round(clamp(12px, 2.6vw, 16px), 4px);
+    font-size: round(clamp(14px, 2.6vw, 16px), 4px);
     overflow-wrap: anywhere;
   }
 
@@ -96,6 +96,12 @@ export const StyledGlobalNetworkSection = styled.section`
   @media (max-width: 767px) {
     .global-network__inner.layout-inner {
       width: calc(100% - 32px);
+    }
+    .global-network__title {
+      margin-bottom: 12px;
+    }
+    .global-network__details .global-network__address {
+      margin-top: 8px;
     }
   }
 
@@ -117,7 +123,7 @@ export const StyledGlobalNetworkSection = styled.section`
       inset-inline-start: 0;
       inset-block-end: calc(50% + clamp(16px, 1.87vw, 29.4px) + 12px);
       margin: 0;
-      font-size: round(clamp(20px, 2.6vw, 24px), 4px);
+      font-size: round(clamp(16px, 2.6vw, 24px), 4px);
       line-height: 1.2;
     }
 

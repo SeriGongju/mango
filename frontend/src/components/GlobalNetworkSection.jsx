@@ -145,7 +145,37 @@ export default function GlobalNetworkSection() {
 
       timeline.to({}, { duration: 0.65 });
     });
+    media.add(
+      "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
+      () => {
+        const title = section.querySelector(".global-network__title");
+        const scenes = gsap.utils.toArray(".global-network__scene", section);
 
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: "top 88%",
+            end: "bottom 78%",
+            scrub: true,
+          },
+        });
+
+        timeline
+          .from(title, {
+            autoAlpha: 0,
+            y: 24,
+            duration: 0.4,
+            ease: "power2.out",
+          })
+          .from(scenes, {
+            autoAlpha: 0,
+            y: 32,
+            duration: 0.65,
+            stagger: 0.65,
+            ease: "power2.out",
+          });
+      },
+    );
     return () => media.revert();
   }, []);
 

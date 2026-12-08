@@ -107,7 +107,35 @@ export default function TotalCareSection() {
           .to({}, { duration: 0.72 });
       });
     });
+    media.add(
+      "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
+      () => {
+        const label = section.querySelector(".total-care__label");
+        const title = section.querySelector(".total-care__copy h2");
+        const description = section.querySelector(".total-care__description");
+        const cards = gsap.utils.toArray(".total-care__card", section);
 
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: section,
+              start: "top 88%",
+              end: "bottom 78%",
+              scrub: true,
+            },
+          })
+          .from(label, { autoAlpha: 0, y: 16, duration: 0.25 })
+          .from(title, { autoAlpha: 0, y: 24, duration: 0.35 })
+          .from(description, { autoAlpha: 0, y: 24, duration: 0.4 })
+          .from(cards, {
+            autoAlpha: 0,
+            y: 32,
+            duration: 0.65,
+            stagger: 0.65,
+            ease: "power2.out",
+          });
+      },
+    );
     return () => media.revert();
   }, []);
 

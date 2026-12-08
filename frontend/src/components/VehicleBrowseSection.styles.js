@@ -18,7 +18,7 @@ export const StyledVehicleBrowseSection = styled.section`
     margin: 0;
     color: var(--color-text-primary);
     font-size: clamp(24px, 2.6vw, 32px);
-    font-size: round(clamp(24px, 2.6vw, 32px), 4px);
+    font-size: round(clamp(20px, 2.6vw, 32px), 4px);
     line-height: 1.25;
     letter-spacing: -0.04em;
     word-break: keep-all;
@@ -28,7 +28,7 @@ export const StyledVehicleBrowseSection = styled.section`
     margin: 8px 0 0;
     color: var(--color-text-secondary);
     font-size: clamp(12px, 2.6vw, 16px);
-    font-size: round(clamp(12px, 2.6vw, 16px), 4px);
+    font-size: round(clamp(14px, 2.6vw, 16px), 4px);
     line-height: 1.6;
     word-break: keep-all;
   }

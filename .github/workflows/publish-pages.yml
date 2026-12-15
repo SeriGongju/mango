@@ -1,0 +1,79 @@
+name: Build and publish homepage
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/publish-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  pages: write
+
+concurrency:
+  group: publish-homepage
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install locked dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Check source
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Build the configured Pages source
+        working-directory: frontend
+        run: npm run publish:pages
+
+      - name: Commit updated Pages files
+        run: |
+          git add -A
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Build GitHub Pages from ${GITHUB_SHA}"
+            git push origin HEAD:main
+          fi
+
+      # Retire older deployments and explicitly request Pages when needed.
+      - name: Publish the updated branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          target_sha="$(git rev-parse HEAD)"
+          stale_runs="$(gh run list --workflow pages-build-deployment --limit 30 \
+            --json databaseId,headSha,status \
+            --jq ".[] | select(.headSha != \"${target_sha}\" and .status != \"completed\") | .databaseId")"
+          for run_id in $stale_runs; do
+            if ! gh run cancel "$run_id"; then
+              status="$(gh run view "$run_id" --json status --jq .status)"
+              test "$status" = "completed"
+            fi
+          done
+
+          existing_run="$(gh run list --workflow pages-build-deployment --limit 30 \
+            --json databaseId,headSha,status,conclusion \
+            --jq ".[] | select(.headSha == \"${target_sha}\" and (.status != \"completed\" or .conclusion == \"success\")) | .databaseId")"
+          if test -n "$existing_run"; then
+            echo "Pages deployment already exists for ${target_sha}."
+          else
+            gh api --method POST "repos/${GH_REPO}/pages/builds"
+          fi
